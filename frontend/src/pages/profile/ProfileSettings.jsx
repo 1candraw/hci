@@ -22,6 +22,8 @@ import {
 
 const ProfileSettings = () => {
   const { user, updateUser } = useAuth();
+  const userRole = (user?.role || user?.role_name || '').trim().toLowerCase();
+  const hideExtraTabs = ['manager', 'sales', 'operasional'].includes(userRole);
 
   // Active Tab State
   const [activeTab, setActiveTab] = useState('profil');
@@ -72,6 +74,12 @@ const ProfileSettings = () => {
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (hideExtraTabs && (activeTab === 'preferensi' || activeTab === 'akses')) {
+      setActiveTab('profil');
+    }
+  }, [hideExtraTabs, activeTab]);
 
   const fetchUserProfile = async () => {
     try {
@@ -261,8 +269,10 @@ const ProfileSettings = () => {
         {[
           { id: 'profil', label: 'Informasi Profil & Kontak', icon: User },
           { id: 'keamanan', label: 'Keamanan & Kata Sandi', icon: Lock },
-          { id: 'preferensi', label: 'Preferensi & Notifikasi', icon: Bell },
-          { id: 'akses', label: 'Lingkup Hak Akses Role', icon: Briefcase },
+          ...(!hideExtraTabs ? [
+            { id: 'preferensi', label: 'Preferensi & Notifikasi', icon: Bell },
+            { id: 'akses', label: 'Lingkup Hak Akses Role', icon: Briefcase },
+          ] : []),
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -510,7 +520,7 @@ const ProfileSettings = () => {
       )}
 
       {/* TAB 3: PREFERENSI BISNIS & NOTIFIKASI */}
-      {activeTab === 'preferensi' && (
+      {!hideExtraTabs && activeTab === 'preferensi' && (
         <div style={s.panelCard}>
           <div style={s.panelHeader}>
             <div>
@@ -591,7 +601,7 @@ const ProfileSettings = () => {
       )}
 
       {/* TAB 4: LINGKUP HAK AKSES ROLE */}
-      {activeTab === 'akses' && (
+      {!hideExtraTabs && activeTab === 'akses' && (
         <div style={s.panelCard}>
           <div style={s.panelHeader}>
             <div>
