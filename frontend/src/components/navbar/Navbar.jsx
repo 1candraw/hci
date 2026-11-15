@@ -28,6 +28,9 @@ const Navbar = () => {
   };
   const roleStyle = roleColor[user?.role] || { bg: '#f1f5f9', text: '#475569', border: '#cbd5e1' };
 
+  const userRole = (user?.role || user?.role_name || '').trim().toLowerCase();
+  const hidePublicTracking = ['manager', 'sales', 'operasional'].includes(userRole);
+
   return (
     <nav style={s.nav}>
       {/* Kiri: Konteks Halaman & Breadcrumb */}
@@ -39,13 +42,15 @@ const Navbar = () => {
       {/* Kanan: Actions & User Menu */}
       <div style={s.right}>
         {/* Lacak Pesanan Publik */}
-        <Link to="/tracking" style={s.publicTrackBtn} target="_blank" rel="noopener noreferrer">
-          <ExternalLink size={14} strokeWidth={2} />
-          <span>Lacak Pesanan Publik</span>
-        </Link>
-
-        {/* Divider */}
-        <div style={s.divider} />
+        {!hidePublicTracking && (
+          <>
+            <Link to="/tracking" style={s.publicTrackBtn} target="_blank" rel="noopener noreferrer">
+              <ExternalLink size={14} strokeWidth={2} />
+              <span>Lacak Pesanan Publik</span>
+            </Link>
+            <div style={s.divider} />
+          </>
+        )}
 
         {/* User Card (Klik untuk ke Pengaturan Profil) */}
         <Link to="/profile" style={s.userCardLink} title="Buka Pengaturan Profil">
