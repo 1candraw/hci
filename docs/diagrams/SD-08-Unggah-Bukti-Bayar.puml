@@ -1,0 +1,53 @@
+@startuml SD-08-Unggah-Bukti-Bayar
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Customer" as Customer
+participant "Halaman Pembayaran" as HalamanPembayaran
+participant "PaymentController" as PaymentController
+participant "Database" as Database
+
+Customer -> HalamanPembayaran : Pilih file bukti transfer, isi data bank & klik Unggah Bukti
+activate HalamanPembayaran
+
+HalamanPembayaran -> PaymentController : POST /api/quotations/:id/upload-dp (proof_file, bank_name, account_number, account_name, amount)
+activate PaymentController
+
+PaymentController -> Database : SELECT * FROM quotations WHERE id = ?
+activate Database
+
+Database --> PaymentController : Data pesanan & status verifikasi saat ini
+deactivate Database
+
+PaymentController -> PaymentController : uploadDPProof(): Validasi berkas bukti transfer, cek kelayakan status, & kalkulasi nominal DP
+
+PaymentController -> Database : UPDATE quotations SET dp_bank_name = ?, dp_account_number = ?, dp_account_name = ?, dp_proof_url = ?, dp_amount = ?, dp_paid_at = NOW(), status = 'DP_DIBAYAR' WHERE id = ?
+activate Database
+
+Database --> PaymentController : Konfirmasi data bukti transfer berhasil diperbarui
+deactivate Database
+
+PaymentController --> HalamanPembayaran : Response JSON (Pesan bukti bayar berhasil dikirim / error validasi)
+deactivate PaymentController
+
+HalamanPembayaran --> Customer : Tampilkan status pesanan diperbarui menjadi DP_DIBAYAR
+deactivate HalamanPembayaran
+
+@enduml

@@ -1,0 +1,55 @@
+@startuml SD-03-Katalog-Bandingkan
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Customer" as Customer
+participant "Halaman Katalog" as HalamanKatalog
+participant "UnitController" as UnitController
+participant "Database" as Database
+
+Customer -> HalamanKatalog : Buka menu katalog unit alat berat
+activate HalamanKatalog
+
+HalamanKatalog -> UnitController : GET /api/alat-berat?status=approved
+activate UnitController
+
+UnitController -> Database : SELECT * FROM alat_berat WHERE status_approval = 'approved' ORDER BY created_at DESC
+activate Database
+
+Database --> UnitController : Data record alat berat yang disetujui
+deactivate Database
+
+UnitController -> UnitController : getAlatBerat(): Olah & filter daftar unit serta spesifikasi teknis
+
+UnitController --> HalamanKatalog : Response JSON (Daftar unit alat berat / pesan error)
+deactivate UnitController
+
+HalamanKatalog --> Customer : Tampilkan kartu katalog unit alat berat
+deactivate HalamanKatalog
+
+Customer -> HalamanKatalog : Pilih 2 unit alat berat & klik Bandingkan Sekarang
+activate HalamanKatalog
+
+HalamanKatalog -> HalamanKatalog : Pemetaan matriks perbandingan spesifikasi unit
+
+HalamanKatalog --> Customer : Tampilkan modal perbandingan spesifikasi teknis kedua unit
+deactivate HalamanKatalog
+
+@enduml

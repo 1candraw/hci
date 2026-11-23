@@ -1,0 +1,53 @@
+@startuml SD-09-Verifikasi-Pembayaran
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Sales" as Sales
+participant "Halaman Verifikasi Pembayaran" as HalamanVerifikasi
+participant "PaymentController" as PaymentController
+participant "Database" as Database
+
+Sales -> HalamanVerifikasi : Periksa berkas bukti transfer & klik Verifikasi Pembayaran
+activate HalamanVerifikasi
+
+HalamanVerifikasi -> PaymentController : PUT /api/quotations/:id/status (status: 'VERIFIKASI_DP_SALES')
+activate PaymentController
+
+PaymentController -> Database : SELECT * FROM quotations WHERE id = ?
+activate Database
+
+Database --> PaymentController : Data pesanan, rincian pembayaran & file bukti transfer
+deactivate Database
+
+PaymentController -> PaymentController : updateStatusPesanan(): Validasi kesesuaian nominal mutasi dana dan status pesanan saat ini
+
+PaymentController -> Database : UPDATE quotations SET status = 'VERIFIKASI_DP_SALES' WHERE id = ?
+activate Database
+
+Database --> PaymentController : Konfirmasi status berhasil diperbarui (affectedRows)
+deactivate Database
+
+PaymentController --> HalamanVerifikasi : Response JSON (Pesan pembayaran berhasil diverifikasi Sales / error)
+deactivate PaymentController
+
+HalamanVerifikasi --> Sales : Tampilkan notifikasi status berubah menjadi VERIFIKASI_DP_SALES
+deactivate HalamanVerifikasi
+
+@enduml

@@ -792,8 +792,8 @@ const LandingPage = () => {
                 { key: 'harga_weight', label: 'Harga Unit', desc: 'Harga per unit' },
                 { key: 'tenaga_mesin_weight', label: 'Tenaga Mesin', desc: 'Tenaga yang dihasilkan mesin dalam satuan horsepower' },
                 { key: 'kapasitas_bucket_weight', label: 'Kapasitas Bucket', desc: 'Volume bucket dalam satuan meter kubik' },
-                { key: 'kedalaman_gali_weight', label: 'Kedalaman Gali', desc: 'Kemampuan penggalian maksimal dalam satuan meter' },
-                { key: 'berat_operasional_weight', label: 'Berat Unit', desc: 'Berat total unit dalam satuan ton' },
+                { key: 'kedalaman_gali_weight', label: 'Kedalaman Gali', desc: 'Kemampuan penggalian maksimal dalam satuan milimeter' },
+                { key: 'berat_operasional_weight', label: 'Berat Unit', desc: 'Berat total unit dalam satuan kilogram' },
               ].map(({ key, label, desc }) => {
                 const bStyle = getBadgeStyle(bobot[key]);
                 return (
@@ -991,12 +991,12 @@ const LandingPage = () => {
                             </div>
                             <div style={s.specBox}>
                               <Maximize2 size={15} style={s.specIcon} />
-                              <span style={s.specVal}>{item.kedalaman_gali || '-'} m</span>
+                              <span style={s.specVal}>{item.kedalaman_gali || '-'} mm</span>
                               <span style={s.specLab}>Kedalaman</span>
                             </div>
                             <div style={s.specBox}>
                               <Scale size={15} style={s.specIcon} />
-                              <span style={s.specVal}>{item.berat_operasional || item.kapasitas_ton || '-'} Ton</span>
+                              <span style={s.specVal}>{item.berat_operasional || item.kapasitas_ton || '-'} Kg</span>
                               <span style={s.specLab}>Tonase</span>
                             </div>
                           </div>

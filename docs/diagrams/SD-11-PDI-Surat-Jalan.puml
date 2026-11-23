@@ -1,0 +1,79 @@
+@startuml SD-11-PDI-Surat-Jalan
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Staff Operasional" as Operasional
+participant "Halaman Operasional" as HalamanOperasional
+participant "DeliveryController" as DeliveryController
+participant "Database" as Database
+
+Operasional -> HalamanOperasional : Isi checklist inspeksi unit & klik Submit PDI
+activate HalamanOperasional
+
+HalamanOperasional -> DeliveryController : POST /api/quotations/:id/pdi (checklistData)
+activate DeliveryController
+
+DeliveryController -> DeliveryController : submitChecklistPDI(): Validasi kondisi fisik dan kelayakan komponen alat berat
+
+DeliveryController -> Database : INSERT INTO unit_checklists (quotation_id, operator_id, engine_check, hydraulic_check, checklist_data) VALUES (?, ?, ?, ?, ?)
+activate Database
+
+Database --> DeliveryController : Konfirmasi data inspeksi PDI tersimpan
+deactivate Database
+
+DeliveryController -> Database : UPDATE quotations SET status = 'SIAP_KIRIM' WHERE id = ?
+activate Database
+
+Database --> DeliveryController : Konfirmasi status pesanan menjadi SIAP_KIRIM
+deactivate Database
+
+DeliveryController --> HalamanOperasional : Response JSON (PDI selesai, Unit Siap Dikirim)
+deactivate DeliveryController
+
+HalamanOperasional --> Operasional : Tampilkan status SIAP_KIRIM & form penerbitan Surat Jalan
+deactivate HalamanOperasional
+
+Operasional -> HalamanOperasional : Input data driver, armada, tujuan & klik Terbitkan Surat Jalan
+activate HalamanOperasional
+
+HalamanOperasional -> DeliveryController : POST /api/quotations/:id/delivery (driverName, vehicleNumber, destination)
+activate DeliveryController
+
+DeliveryController -> DeliveryController : createDeliveryOrder(): Validasi data pengiriman & generate nomor Surat Jalan unik (SJ)
+
+DeliveryController -> Database : INSERT INTO delivery_orders (quotation_id, surat_jalan_number, driver_name, vehicle_number, destination) VALUES (?, ?, ?, ?, ?)
+activate Database
+
+Database --> DeliveryController : Konfirmasi data Surat Jalan tersimpan
+deactivate Database
+
+DeliveryController -> Database : UPDATE quotations SET status = 'PENGIRIMAN' WHERE id = ?
+activate Database
+
+Database --> DeliveryController : Konfirmasi status pesanan berubah menjadi PENGIRIMAN
+deactivate Database
+
+DeliveryController --> HalamanOperasional : Response JSON (Surat Jalan berhasil diterbitkan, unit dalam perjalanan)
+deactivate DeliveryController
+
+HalamanOperasional --> Operasional : Tampilkan notifikasi pengiriman aktif & nomor Surat Jalan
+deactivate HalamanOperasional
+
+@enduml

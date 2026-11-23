@@ -1,0 +1,73 @@
+@startuml SD-13-Kelola-Unit-Stok
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Sales" as Sales
+participant "Halaman Master Unit" as HalamanUnit
+participant "UnitController" as UnitController
+participant "Database" as Database
+
+Sales -> HalamanUnit : Input data spesifikasi unit baru & klik Simpan Draf
+activate HalamanUnit
+
+HalamanUnit -> UnitController : POST /api/alat-berat (dataInput, imageFile)
+activate UnitController
+
+UnitController -> UnitController : addAlatBerat(): Validasi spesifikasi teknis unit & tetapkan status_approval PENDING (Maker-Checker)
+
+UnitController -> Database : INSERT INTO alat_berat (name, brand, model, harga, status_approval, created_by) VALUES (?, ?, ?, ?, 'pending', ?)
+activate Database
+
+Database --> UnitController : Konfirmasi data master unit draf tersimpan (newId)
+deactivate Database
+
+UnitController -> Database : INSERT INTO audit_logs (user_id, action, entity, entity_id, description) VALUES (?, 'INSERT', 'alat_berat', ?, ?)
+activate Database
+
+Database --> UnitController : Konfirmasi catatan audit trail tersimpan
+deactivate Database
+
+UnitController --> HalamanUnit : Response JSON (Data draf unit berhasil disimpan, menunggu approval Manager)
+deactivate UnitController
+
+HalamanUnit --> Sales : Tampilkan notifikasi draf unit berhasil diajukan
+deactivate HalamanUnit
+
+Sales -> HalamanUnit : Pilih unit, masukkan jumlah tambahan stok & alasan, klik Ajukan Stok
+activate HalamanUnit
+
+HalamanUnit -> UnitController : POST /api/stock-requests (alat_berat_id, type: 'TAMBAH', jumlah, alasan)
+activate UnitController
+
+UnitController -> UnitController : createRequest(): Validasi keberadaan unit, validasi jumlah (>0), & alasan permohonan
+
+UnitController -> Database : INSERT INTO stock_requests (alat_berat_id, requested_by, type, jumlah, alasan, status) VALUES (?, ?, 'TAMBAH', ?, ?, 'PENDING')
+activate Database
+
+Database --> UnitController : Konfirmasi data permohonan stok tersimpan
+deactivate Database
+
+UnitController --> HalamanUnit : Response JSON (Permohonan penambahan stok berhasil dikirim ke Manager)
+deactivate UnitController
+
+HalamanUnit --> Sales : Tampilkan notifikasi pengajuan permohonan stok sukses
+deactivate HalamanUnit
+
+@enduml

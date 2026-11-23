@@ -1,0 +1,53 @@
+@startuml SD-06-Buat-Penawaran
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Sales" as Sales
+participant "Halaman Penawaran" as HalamanPenawaran
+participant "QuotationController" as QuotationController
+participant "Database" as Database
+
+Sales -> HalamanPenawaran : Input harga penawaran, ongkos kirim, diskon & klik Ajukan Penawaran
+activate HalamanPenawaran
+
+HalamanPenawaran -> QuotationController : PUT /api/quotations/:id/penawaran (harga_penawaran, ongkos_kirim, diskon)
+activate QuotationController
+
+QuotationController -> Database : SELECT q.*, a.harga AS harga_unit FROM quotations q LEFT JOIN alat_berat a ON q.alat_berat_id = a.id WHERE q.id = ?
+activate Database
+
+Database --> QuotationController : Data pesanan beserta harga standar unit
+deactivate Database
+
+QuotationController -> QuotationController : submitPenawaran(): Validasi harga penawaran >= harga standar & diskon <= 10%
+
+QuotationController -> Database : UPDATE quotations SET harga_penawaran = ?, ongkos_kirim = ?, diskon = ?, sales_id = ?, status = 'MENUNGGU_APPROVAL' WHERE id = ?
+activate Database
+
+Database --> QuotationController : Konfirmasi data penawaran tersimpan
+deactivate Database
+
+QuotationController --> HalamanPenawaran : Response JSON (Pesan penawaran berhasil diajukan / error validasi)
+deactivate QuotationController
+
+HalamanPenawaran --> Sales : Tampilkan notifikasi status berubah menjadi MENUNGGU_APPROVAL
+deactivate HalamanPenawaran
+
+@enduml

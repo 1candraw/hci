@@ -1,0 +1,47 @@
+@startuml SD-01-Login
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Pengguna" as Pengguna
+participant "Halaman Login" as HalamanLogin
+participant "AuthController" as AuthController
+participant "Database" as Database
+
+Pengguna -> HalamanLogin : Input email & password, klik Masuk
+activate HalamanLogin
+
+HalamanLogin -> AuthController : POST /api/auth/login (email, password)
+activate AuthController
+
+AuthController -> Database : SELECT u.*, r.name FROM users u JOIN roles r WHERE email = ?
+activate Database
+
+Database --> AuthController : Data pengguna & hash password
+deactivate Database
+
+AuthController -> AuthController : login(): Verifikasi password (bcrypt) & generate token JWT
+
+AuthController --> HalamanLogin : Response JSON (Token JWT & data sesi / pesan gagal)
+deactivate AuthController
+
+HalamanLogin --> Pengguna : Tampilkan dashboard sistem atau notifikasi gagal
+deactivate HalamanLogin
+
+@enduml

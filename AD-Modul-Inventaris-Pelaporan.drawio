@@ -1,0 +1,274 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="1800" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- SWIMLANE 1: SALES -->
+    <mxCell id="swimlane_sales" value="Sales" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="340" height="1740" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 2: MANAGER -->
+    <mxCell id="swimlane_manager" value="Manager" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="380" y="40" width="340" height="1740" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 3: SISTEM HEAVY CARE ID -->
+    <mxCell id="swimlane_sistem" value="Sistem Heavy Care ID" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="720" y="40" width="420" height="1740" as="geometry" />
+    </mxCell>
+
+    <!-- INITIAL NODE -->
+    <mxCell id="node_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+      <mxGeometry x="195" y="95" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: BUKA MASTER DATA ALAT BERAT -->
+    <mxCell id="node_sales_open_master" value="Membuka Menu Master Data Alat Berat (/master-alat-berat),&lt;br&gt;Review Ketersediaan Stok Unit &amp;amp; Identifikasi&lt;br&gt;Kebutuhan Penambahan Stok Proyek" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="70" y="155" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: FORM PERMOHONAN PENYESUAIAN STOK -->
+    <mxCell id="node_sales_input_stock_req" value="Klik &quot;Ajukan Penyesuaian Stok&quot;, Pilih Unit Alat Berat,&lt;br&gt;Tentukan Tipe (TAMBAH/KURANG), Jumlah Unit,&lt;br&gt;&amp;amp; Isi Alasan Kebutuhan Bisnis / Proyek" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="70" y="240" width="280" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: SUBMIT PERMOHONAN STOK -->
+    <mxCell id="node_sales_submit_req" value="Klik Tombol &quot;Kirim Permohonan Stok&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="70" y="330" width="280" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: SIMPAN PERMOHONAN STOK PENDING & AUDIT LOG -->
+    <mxCell id="node_sys_save_stock_req" value="Menerima Request &lt;b&gt;POST /api/stock-requests&lt;/b&gt;,&lt;br&gt;Validasi Input, Simpan Permohonan Status: &lt;b&gt;PENDING&lt;/b&gt;&lt;br&gt;ke Database, &amp;amp; Catat Log Audit Pengajuan Sales" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="405" width="340" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: NOTIFIKASI ANTREAN KE MANAGER -->
+    <mxCell id="node_sys_notify_manager" value="Menampilkan Notifikasi &amp;amp; Memasukkan Permohonan&lt;br&gt;ke Antrean Verifikasi &lt;b&gt;GET /api/stock-requests/pending&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="495" width="340" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: REVIEW DETAIL PERMOHONAN STOK -->
+    <mxCell id="node_mgr_review_req" value="Membuka Panel Approval Stok di Master Data,&lt;br&gt;Menelaah Detail Permohonan (Nama Unit, Stok Aktif,&lt;br&gt;Jumlah Pengajuan, &amp;amp; Urgensi Alasan Sales)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="410" y="575" width="280" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: DECISION PERSETUJUAN STOK -->
+    <mxCell id="node_mgr_dec_approve" value="Disetujui?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="490" y="665" width="120" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: CATAT ALASAN PENOLAKAN -->
+    <mxCell id="node_mgr_reject_req" value="Klik Tombol &quot;Tolak Permohonan&quot;, Buka Modal,&lt;br&gt;Isi Catatan Alasan Penolakan (&lt;b&gt;rejection_reason&lt;/b&gt;),&lt;br&gt;Lalu Klik &quot;Konfirmasi Tolak&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="410" y="760" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: UPDATE STATUS REJECTED & AUDIT LOG -->
+    <mxCell id="node_sys_process_reject" value="Menerima &lt;b&gt;PUT /api/stock-requests/:id/reject&lt;/b&gt;,&lt;br&gt;Ubah Status: &lt;b&gt;REJECTED&lt;/b&gt;, Simpan Alasan Penolakan,&lt;br&gt;&amp;amp; Catat Log Audit Penolakan Manager" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="845" width="340" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: LIHAT NOTIFIKASI PENOLAKAN STOK -->
+    <mxCell id="node_sales_view_reject" value="Menerima Notifikasi Status REJECTED,&lt;br&gt;Membaca Catatan Alasan Penolakan dari Manager,&lt;br&gt;&amp;amp; Menyesuaikan Ulang Kebutuhan Stok" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="70" y="930" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: KLIK SETUJUI PERMOHONAN STOK -->
+    <mxCell id="node_mgr_click_approve" value="Klik Tombol &quot;Setujui Permohonan Stok&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="410" y="1015" width="280" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: UPDATE STOK DATABASE ALAT_BERAT -->
+    <mxCell id="node_sys_update_stock_db" value="Menerima Request &lt;b&gt;PUT /api/stock-requests/:id/approve&lt;/b&gt;:&lt;br&gt;1. Hitung Stok Baru: currentStock + jumlah&lt;br&gt;2. Eksekusi &lt;b&gt;UPDATE alat_berat SET stok = newStock&lt;/b&gt;&lt;br&gt;3. Ubah Status Permohonan Menjadi &lt;b&gt;APPROVED&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="1090" width="340" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: CATAT AUDIT LOG OTOMATIS -->
+    <mxCell id="node_sys_auto_audit_log" value="Sistem Otomatis Merekam Entri ke Tabel &lt;b&gt;audit_logs&lt;/b&gt;:&lt;br&gt;• Action: UPDATE | Entity: stock_requests / alat_berat&lt;br&gt;• Rincian: Perubahan Stok Unit Lama → Baru&lt;br&gt;• Timestamp &amp;amp; User ID Manager yang Mengesahkan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="1185" width="340" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: BROADCAST LIVE STREAM AUDIT (SSE) -->
+    <mxCell id="node_sys_broadcast_sse" value="Menyiarkan Pembaruan Log Secara Realtime&lt;br&gt;melalui Server-Sent Events (SSE Stream) ke Audit Trail" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="1280" width="340" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: REKALKULASI ANALITIK DASHBOARD -->
+    <mxCell id="node_sys_recalc_analytics" value="Menjalankan Agregasi Data &lt;b&gt;dashboard.service.js&lt;/b&gt;:&lt;br&gt;• Rekalkulasi Total Stok Fisik &amp;amp; Ketersediaan Unit&lt;br&gt;• Update Grafik Distribusi Status, Brand, &amp;amp; Tonase&lt;br&gt;• Perbarui Angka KPI Statistik &amp;amp; Tren Transaksi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="1360" width="340" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: AKSES KONSOL DASHBOARD & AUDIT LOG -->
+    <mxCell id="node_mgr_access_dashboard" value="Membuka Menu Konsol Dashboard Monitoring (/dashboard)&lt;br&gt;dan Halaman Audit Log (/audit-log)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="410" y="1455" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: RENDER GRAFIK & LIVE AUDIT TRAIL -->
+    <mxCell id="node_sys_render_analytics" value="Merender Grafik Interaktif, Metrik Finansial Realtime,&lt;br&gt;Distribusi Inventaris Alat Berat, Serta Riwayat&lt;br&gt;Aktivitas Live Audit Trail pada Tampilan Manager" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="760" y="1540" width="340" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: TELAAH MONITORING ANALITIK -->
+    <mxCell id="node_mgr_review_analytics" value="Menganalisis Laporan Manajerial Realtime:&lt;br&gt;Evaluasi Ketersediaan Stok Unit, Performa Penjualan,&lt;br&gt;&amp;amp; Pengawasan Kepatuhan Operasional (Audit Trail)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="410" y="1630" width="280" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- FINAL NODE -->
+    <mxCell id="node_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="535" y="1715" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- ==================== EDGES ==================== -->
+
+    <!-- Edge 1: Start -> Sales Open Master -->
+    <mxCell id="edge_01" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_start" target="node_sales_open_master">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 2: Sales Open Master -> Sales Input Stock Req -->
+    <mxCell id="edge_02" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sales_open_master" target="node_sales_input_stock_req">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 3: Sales Input Stock Req -> Sales Submit Req -->
+    <mxCell id="edge_03" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sales_input_stock_req" target="node_sales_submit_req">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 4: Sales Submit Req -> Sistem Save Stock Req -->
+    <mxCell id="edge_04" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sales_submit_req" target="node_sys_save_stock_req">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="210" y="390" />
+          <mxPoint x="930" y="390" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 5: Sistem Save Stock Req -> Sistem Notify Manager -->
+    <mxCell id="edge_05" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_save_stock_req" target="node_sys_notify_manager">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 6: Sistem Notify Manager -> Manager Review Req -->
+    <mxCell id="edge_06" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_notify_manager" target="node_mgr_review_req">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="930" y="560" />
+          <mxPoint x="550" y="560" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 7: Manager Review Req -> Manager Decision Approve -->
+    <mxCell id="edge_07" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_review_req" target="node_mgr_dec_approve">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 8: Decision [Tidak] -> Catat Alasan Penolakan -->
+    <mxCell id="edge_08_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_mgr_dec_approve" target="node_mgr_reject_req">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 9: Catat Alasan Penolakan -> Sistem Process Reject -->
+    <mxCell id="edge_09" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_reject_req" target="node_sys_process_reject">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="550" y="830" />
+          <mxPoint x="930" y="830" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 10: Sistem Process Reject -> Sales View Reject -->
+    <mxCell id="edge_10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_process_reject" target="node_sales_view_reject">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="930" y="915" />
+          <mxPoint x="210" y="915" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 11: Sales View Reject -> Loopback ke Input Stock Req (Revisi) -->
+    <mxCell id="edge_11_loop" value="Revisi Pengajuan Stok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=2;fontColor=#000000;labelBackgroundColor=#ffffff;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_sales_view_reject" target="node_sales_input_stock_req">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="52" y="957" />
+          <mxPoint x="52" y="270" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 12: Decision [Ya] -> Manager Click Approve (Bypass via Gutter) -->
+    <mxCell id="edge_12_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_mgr_dec_approve" target="node_mgr_click_approve">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="705" y="697" />
+          <mxPoint x="705" y="1037" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 13: Manager Click Approve -> Sistem Update Stock DB -->
+    <mxCell id="edge_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_click_approve" target="node_sys_update_stock_db">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="550" y="1075" />
+          <mxPoint x="930" y="1075" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 14: Sistem Update Stock DB -> Sistem Auto Audit Log -->
+    <mxCell id="edge_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_update_stock_db" target="node_sys_auto_audit_log">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 15: Sistem Auto Audit Log -> Sistem Broadcast SSE -->
+    <mxCell id="edge_15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_auto_audit_log" target="node_sys_broadcast_sse">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 16: Sistem Broadcast SSE -> Sistem Recalc Analytics -->
+    <mxCell id="edge_16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_broadcast_sse" target="node_sys_recalc_analytics">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 17: Sistem Recalc Analytics -> Manager Access Dashboard -->
+    <mxCell id="edge_17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_recalc_analytics" target="node_mgr_access_dashboard">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="930" y="1440" />
+          <mxPoint x="550" y="1440" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 18: Manager Access Dashboard -> Sistem Render Analytics -->
+    <mxCell id="edge_18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_access_dashboard" target="node_sys_render_analytics">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="550" y="1525" />
+          <mxPoint x="930" y="1525" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 19: Sistem Render Analytics -> Manager Review Analytics -->
+    <mxCell id="edge_19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_render_analytics" target="node_mgr_review_analytics">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="930" y="1615" />
+          <mxPoint x="550" y="1615" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 20: Manager Review Analytics -> End Node -->
+    <mxCell id="edge_20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_review_analytics" target="node_end">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

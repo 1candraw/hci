@@ -1,0 +1,47 @@
+@startuml SD-02-Ubah-Profil
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Pengguna" as Pengguna
+participant "Halaman Profil" as HalamanProfil
+participant "UserController" as UserController
+participant "Database" as Database
+
+Pengguna -> HalamanProfil : Edit data profil (nama, no. telepon, alamat) & klik Simpan
+activate HalamanProfil
+
+HalamanProfil -> UserController : PUT /api/auth/profile (fullname, phone, address)
+activate UserController
+
+UserController -> UserController : updateProfile(): Validasi kelengkapan data masukan
+
+UserController -> Database : UPDATE users SET fullname = ?, phone = ?, address = ?, updated_at = NOW() WHERE id = ?
+activate Database
+
+Database --> UserController : Konfirmasi data berhasil diperbarui
+deactivate Database
+
+UserController --> HalamanProfil : Response JSON (Pesan berhasil diperbarui / validasi gagal)
+deactivate UserController
+
+HalamanProfil --> Pengguna : Tampilkan notifikasi pembaruan profil
+deactivate HalamanProfil
+
+@enduml

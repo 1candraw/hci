@@ -1,0 +1,360 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="2100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- SWIMLANE 1: CUSTOMER -->
+    <mxCell id="swimlane_customer" value="Customer" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="270" height="2020" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 2: SALES -->
+    <mxCell id="swimlane_sales" value="Sales" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="310" y="40" width="270" height="2020" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 3: MANAGER -->
+    <mxCell id="swimlane_manager" value="Manager" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="580" y="40" width="270" height="2020" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 4: SISTEM HEAVY CARE ID -->
+    <mxCell id="swimlane_sistem" value="Sistem Heavy Care ID" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="850" y="40" width="320" height="2020" as="geometry" />
+    </mxCell>
+
+    <!-- INITIAL NODE -->
+    <mxCell id="node_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+      <mxGeometry x="160" y="95" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: BUKA MENU TRANSAKSI (STATUS APPROVED) -->
+    <mxCell id="node_cust_open_tx" value="Membuka Menu Transaksi / Lacak Pesanan&lt;br&gt;(Status: &lt;b&gt;APPROVED&lt;/b&gt; / Menunggu Pembayaran)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="155" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: ISI FORM PEMBAYARAN & UNGGAH BUKTI -->
+    <mxCell id="node_cust_fill_payment" value="Mengisi Form Pembayaran (Bank, No. Rekening,&lt;br&gt;Nama Pemilik) &amp;amp; Unggah File Bukti Transfer&lt;br&gt;(Format JPG/PNG/PDF Maks. 5 MB)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="235" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: KLIK KIRIM BUKTI PEMBAYARAN -->
+    <mxCell id="node_cust_submit_payment" value="Klik Tombol &quot;Kirim Bukti Pembayaran&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="315" width="230" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: TERIMA REQUEST UPLOAD-DP & SIMPAN -->
+    <mxCell id="node_sys_receive_payment" value="Menerima Request &lt;b&gt;POST /api/quotations/:id/upload-dp&lt;/b&gt;,&lt;br&gt;Simpan Berkas Slip ke Direktori /uploads,&lt;br&gt;Ubah Status: &lt;b&gt;DP_DIBAYAR&lt;/b&gt; &amp;amp; Rekam Data Bank" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="385" width="270" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: NOTIFIKASI SALES -->
+    <mxCell id="node_sys_notify_sales" value="Menampilkan Data Pembayaran Masuk pada&lt;br&gt;Antrean Transaksi Tim Sales" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="465" width="270" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: BUKA DETAIL TRANSAKSI DP_DIBAYAR -->
+    <mxCell id="node_sales_open_tx" value="Membuka Detail Transaksi (Status: DP_DIBAYAR),&lt;br&gt;Menelaah Berkas Bukti Transfer &amp;amp;&lt;br&gt;Kesesuaian Nominal Tagihan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="330" y="540" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: DECISION BUKTI VALID? -->
+    <mxCell id="node_sales_dec_valid" value="Bukti&lt;br&gt;Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="390" y="625" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: INPUT CATATAN ALASAN PENOLAKAN -->
+    <mxCell id="node_sales_input_reject" value="Klik &quot;Tolak Pembayaran&quot;, Buka Form &amp;amp;&lt;br&gt;&lt;b&gt;Catat Alasan Penolakan&lt;/b&gt; (payment_reject_reason),&lt;br&gt;Lalu Klik &quot;Kirim Penolakan&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="330" y="715" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: UPDATE STATUS PEMBAYARAN_DITOLAK -->
+    <mxCell id="node_sys_reject_payment" value="Menerima &lt;b&gt;PUT /api/quotations/:id/reject-payment&lt;/b&gt;,&lt;br&gt;Ubah Status: &lt;b&gt;PEMBAYARAN_DITOLAK&lt;/b&gt;, Simpan Alasan,&lt;br&gt;&amp;amp; Catat Log Audit Penolakan Sales" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="795" width="270" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: LIHAT NOTIFIKASI PEMBAYARAN DITOLAK -->
+    <mxCell id="node_cust_view_rejection" value="Menerima Pemberitahuan Status Ditolak&lt;br&gt;&amp;amp; Membaca Catatan Alasan Penolakan Bukti" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="875" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SALES: KLIK VERIFIKASI PEMBAYARAN -->
+    <mxCell id="node_sales_click_verify" value="Klik Tombol &quot;Verifikasi Pembayaran&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="330" y="955" width="230" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: UPDATE STATUS VERIFIKASI_DP_SALES -->
+    <mxCell id="node_sys_verify_dp" value="Menerima Request &lt;b&gt;PUT /api/quotations/:id/status&lt;/b&gt;,&lt;br&gt;Ubah Status: &lt;b&gt;VERIFIKASI_DP_SALES&lt;/b&gt;,&lt;br&gt;&amp;amp; Teruskan ke Antrean Approval Manager" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="1025" width="270" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: REVIEW TRANSAKSI & MUTASI BANK -->
+    <mxCell id="node_mgr_open_tx" value="Membuka Pesanan VERIFIKASI_DP_SALES,&lt;br&gt;Review Hasil Validasi Berkas Sales &amp;amp;&lt;br&gt;Pengecekan Mutasi Rekening Bank Perusahaan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="600" y="1110" width="230" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: DECISION DANA MASUK? -->
+    <mxCell id="node_mgr_dec_funds" value="Dana&lt;br&gt;Masuk?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="660" y="1200" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: CATAT PENOLAKAN / INSTRUKSI MUTASI -->
+    <mxCell id="node_mgr_reject_funds" value="Menolak Otorisasi / Menerbitkan Catatan&lt;br&gt;Instruksi Pengecekan Mutasi Ulang ke Sales" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="600" y="1290" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: NOTIFIKASI MUTASI BELUM MASUK -->
+    <mxCell id="node_sys_notify_funds_unverified" value="Mencatat Audit Log Penolakan Otorisasi&lt;br&gt;&amp;amp; Mengirim Notifikasi ke Layar Transaksi Sales" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="1370" width="270" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- MANAGER: KLIK SETUJUI & TERUSKAN -->
+    <mxCell id="node_mgr_approve_funds" value="Klik &quot;Setujui &amp;amp; Teruskan ke Operasional&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="600" y="1450" width="230" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: UPDATE PROSES_OPERASIONAL, DEDUCT STOK & TERBITKAN INVOICE -->
+    <mxCell id="node_sys_approve_invoice" value="Menerima Request &lt;b&gt;PUT /api/quotations/:id/status&lt;/b&gt;,&lt;br&gt;Auto-Deduct Stok Unit (-1), Ubah Status: &lt;b&gt;PROSES_OPERASIONAL&lt;/b&gt;,&lt;br&gt;&amp;amp; Terbitkan Dokumen Invoice Resmi Otomatis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="1520" width="270" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: LIHAT STATUS LUNAS & CARD INVOICE -->
+    <mxCell id="node_cust_view_invoice" value="Membuka Menu Transaksi / Lacak Pesanan,&lt;br&gt;Melihat Status Terverifikasi Lunas (PROSES_OPERASIONAL)&lt;br&gt;&amp;amp; Tampilan Card Dokumen Invoice Resmi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1610" width="230" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: KLIK UNDUH INVOICE (PDF) -->
+    <mxCell id="node_cust_click_download_inv" value="Klik Tombol &quot;Download Invoice (PDF)&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1695" width="230" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: GENERATE INVOICE PDF -->
+    <mxCell id="node_sys_generate_inv_pdf" value="Menjalankan Utilitas &lt;b&gt;generateInvoicePDF(detail)&lt;/b&gt;:&lt;br&gt;Render Kop Surat Resmi, No. Faktur INV/..., Rincian OTR,&lt;br&gt;Diskon, Termin Pembayaran, Stempel &amp;amp; TTD Finance" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="1765" width="270" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- SISTEM: TRIGGER UNDUHAN FILE INVOICE -->
+    <mxCell id="node_sys_trigger_inv_download" value="Memicu Unduhan Berkas PDF Invoice ke Browser" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="875" y="1855" width="270" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- CUSTOMER: MENERIMA BERKAS INVOICE PDF -->
+    <mxCell id="node_cust_receive_inv_pdf" value="Menerima &amp;amp; Menyimpan Berkas PDF Dokumen Resmi Invoice" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1925" width="230" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- FINAL NODE -->
+    <mxCell id="node_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="160" y="1995" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- ==================== EDGES ==================== -->
+
+    <!-- Edge 1: Start -> Customer Open TX -->
+    <mxCell id="edge_01" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_start" target="node_cust_open_tx">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 2: Customer Open TX -> Customer Fill Payment -->
+    <mxCell id="edge_02" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_cust_open_tx" target="node_cust_fill_payment">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 3: Customer Fill Payment -> Customer Submit Payment -->
+    <mxCell id="edge_03" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_cust_fill_payment" target="node_cust_submit_payment">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 4: Customer Submit Payment -> Sistem Receive Payment -->
+    <mxCell id="edge_04" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_cust_submit_payment" target="node_sys_receive_payment">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="175" y="370" />
+          <mxPoint x="1010" y="370" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 5: Sistem Receive Payment -> Sistem Notify Sales -->
+    <mxCell id="edge_05" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_receive_payment" target="node_sys_notify_sales">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 6: Sistem Notify Sales -> Sales Open TX -->
+    <mxCell id="edge_06" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_notify_sales" target="node_sales_open_tx">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1010" y="525" />
+          <mxPoint x="445" y="525" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 7: Sales Open TX -> Sales Decision 1 -->
+    <mxCell id="edge_07" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sales_open_tx" target="node_sales_dec_valid">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 8: Sales Decision 1 [Tidak] -> Sales Input Reject -->
+    <mxCell id="edge_08_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_sales_dec_valid" target="node_sales_input_reject">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 9: Sales Input Reject -> Sistem Reject Payment -->
+    <mxCell id="edge_09" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sales_input_reject" target="node_sys_reject_payment">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="445" y="780" />
+          <mxPoint x="1010" y="780" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 10: Sistem Reject Payment -> Customer View Rejection -->
+    <mxCell id="edge_10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_reject_payment" target="node_cust_view_rejection">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1010" y="860" />
+          <mxPoint x="175" y="860" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 11: Customer View Rejection -> Customer Fill Payment (Loopback Unggah Ulang) -->
+    <mxCell id="edge_11_loop" value="Unggah Ulang Bukti" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=2;fontColor=#000000;labelBackgroundColor=#ffffff;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_cust_view_rejection" target="node_cust_fill_payment">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="48" y="902" />
+          <mxPoint x="48" y="262" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 12: Sales Decision 1 [Ya] -> Sales Click Verify (Bypass via Sales-Manager Gutter) -->
+    <mxCell id="edge_12_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_sales_dec_valid" target="node_sales_click_verify">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="570" y="657" />
+          <mxPoint x="570" y="977" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 13: Sales Click Verify -> Sistem Verify DP -->
+    <mxCell id="edge_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sales_click_verify" target="node_sys_verify_dp">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="445" y="1010" />
+          <mxPoint x="1010" y="1010" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 14: Sistem Verify DP -> Manager Open TX -->
+    <mxCell id="edge_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_verify_dp" target="node_mgr_open_tx">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1010" y="1090" />
+          <mxPoint x="715" y="1090" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 15: Manager Open TX -> Manager Decision 2 -->
+    <mxCell id="edge_15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_open_tx" target="node_mgr_dec_funds">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 16: Manager Decision 2 [Tidak] -> Manager Reject Funds -->
+    <mxCell id="edge_16_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_mgr_dec_funds" target="node_mgr_reject_funds">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 17: Manager Reject Funds -> Sistem Notify Funds Unverified -->
+    <mxCell id="edge_17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_reject_funds" target="node_sys_notify_funds_unverified">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="715" y="1355" />
+          <mxPoint x="1010" y="1355" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 18: Sistem Notify Funds Unverified -> Sales Open TX (Loopback Cek Ulang Mutasi) -->
+    <mxCell id="edge_18_loop" value="Cek Ulang Mutasi Bank" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=10;fontStyle=2;fontColor=#000000;labelBackgroundColor=#ffffff;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_sys_notify_funds_unverified" target="node_sales_open_tx">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1010" y="1435" />
+          <mxPoint x="570" y="1435" />
+          <mxPoint x="570" y="567" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 19: Manager Decision 2 [Ya] -> Manager Approve Funds (Bypass via Manager-Sistem Gutter) -->
+    <mxCell id="edge_19_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_mgr_dec_funds" target="node_mgr_approve_funds">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="840" y="1232" />
+          <mxPoint x="840" y="1472" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 20: Manager Approve Funds -> Sistem Approve Invoice -->
+    <mxCell id="edge_20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_mgr_approve_funds" target="node_sys_approve_invoice">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="715" y="1505" />
+          <mxPoint x="1010" y="1505" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 21: Sistem Approve Invoice -> Customer View Invoice -->
+    <mxCell id="edge_21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_approve_invoice" target="node_cust_view_invoice">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1010" y="1590" />
+          <mxPoint x="175" y="1590" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 22: Customer View Invoice -> Customer Click Download Inv -->
+    <mxCell id="edge_22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_cust_view_invoice" target="node_cust_click_download_inv">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 23: Customer Click Download Inv -> Sistem Generate Inv PDF -->
+    <mxCell id="edge_23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_cust_click_download_inv" target="node_sys_generate_inv_pdf">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="175" y="1750" />
+          <mxPoint x="1010" y="1750" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 24: Sistem Generate Inv PDF -> Sistem Trigger Inv Download -->
+    <mxCell id="edge_24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_generate_inv_pdf" target="node_sys_trigger_inv_download">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 25: Sistem Trigger Inv Download -> Customer Receive Inv PDF -->
+    <mxCell id="edge_25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_sys_trigger_inv_download" target="node_cust_receive_inv_pdf">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1010" y="1910" />
+          <mxPoint x="175" y="1910" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 26: Customer Receive Inv PDF -> End Node -->
+    <mxCell id="edge_26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_cust_receive_inv_pdf" target="node_end">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

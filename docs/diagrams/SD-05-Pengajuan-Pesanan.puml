@@ -1,0 +1,53 @@
+@startuml SD-05-Pengajuan-Pesanan
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Customer" as Customer
+participant "Halaman Pemesanan" as HalamanPemesanan
+participant "QuotationController" as QuotationController
+participant "Database" as Database
+
+Customer -> HalamanPemesanan : Pilih unit, isi metode pembayaran & catatan, klik Ajukan Pesanan
+activate HalamanPemesanan
+
+HalamanPemesanan -> QuotationController : POST /api/quotations (alat_berat_id, metode_pembayaran, catatan, sumber_pesanan)
+activate QuotationController
+
+QuotationController -> Database : SELECT id, stock, stok FROM alat_berat WHERE id = ?
+activate Database
+
+Database --> QuotationController : Data spesifikasi unit & jumlah stok tersedia
+deactivate Database
+
+QuotationController -> QuotationController : createQuotation(): Validasi ketersediaan stok & generate nomor_pemesanan unik (PO)
+
+QuotationController -> Database : INSERT INTO quotations (nomor_pemesanan, customer_id, alat_berat_id, sumber_pesanan, metode_pembayaran, catatan, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING')
+activate Database
+
+Database --> QuotationController : Konfirmasi data pesanan tersimpan (insertId)
+deactivate Database
+
+QuotationController --> HalamanPemesanan : Response JSON (Pesan berhasil & nomor pemesanan / error stok habis)
+deactivate QuotationController
+
+HalamanPemesanan --> Customer : Tampilkan notifikasi berhasil diajukan beserta nomor pemesanan (PO)
+deactivate HalamanPemesanan
+
+@enduml

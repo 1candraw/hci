@@ -1,0 +1,383 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="1920" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- SWIMLANE 1: CUSTOMER -->
+    <mxCell id="swimlane_customer" value="Customer" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="380" height="1850" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 2: SISTEM HEAVY CARE ID -->
+    <mxCell id="swimlane_sistem" value="Sistem Heavy Care ID" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="420" y="40" width="560" height="1850" as="geometry" />
+    </mxCell>
+
+    <!-- INITIAL NODE -->
+    <mxCell id="node_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+      <mxGeometry x="235" y="95" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 1: MEMBUKA HALAMAN KATALOG -->
+    <mxCell id="node_open_katalog" value="Membuka Halaman Katalog Unit (/katalog)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="155" width="240" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 2: QUERY KATALOG APPROVED -->
+    <mxCell id="node_req_katalog" value="Menerima Request &amp; Query Data Unit Approved&lt;br&gt;&lt;b&gt;GET /api/alat-berat?status=approved&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="152" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 3: TAMPILKAN ETALASE UNIT -->
+    <mxCell id="node_render_katalog" value="Menampilkan Etalase Kartu Unit &amp;amp;&lt;br&gt;Opsi Checkbox (+ Bandingkan)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="230" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 4: CENTANG CHECKBOX BANDINGKAN -->
+    <mxCell id="node_select_units" value="Mencentang Checkbox Unit yang Ingin Dibandingkan&lt;br&gt;(Maksimal 2 Unit)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="305" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 5: KLIK BANDINGKAN SEKARANG -->
+    <mxCell id="node_click_compare" value="Klik Tombol &quot;Bandingkan Sekarang (2 Unit)&quot;&lt;br&gt;pada Floating Dock" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="385" width="240" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- DECISION 1: JUMLAH UNIT = 2? -->
+    <mxCell id="node_dec_compare_qty" value="Jumlah Unit&lt;br&gt;= 2?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="195" y="460" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR KOMPARASI -->
+    <mxCell id="node_err_compare" value="Menampilkan Peringatan Alert:&lt;br&gt;&lt;i&gt;&quot;Pilih 2 mesin terlebih dahulu&quot;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="50" y="467" width="125" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 6: BUKA MODAL KOMPARASI -->
+    <mxCell id="node_show_compare_modal" value="Membuka Modal Analisis Komparasi Spesifikasi&lt;br&gt;Teknis Kedua Unit Berdampingan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="467" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 7: TELAAH & TUTUP MODAL -->
+    <mxCell id="node_review_compare" value="Menelaah Perbandingan Teknis &amp;amp;&lt;br&gt;Menutup Modal Komparasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="550" width="240" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 8: NAVIGASI KE SPK SAW -->
+    <mxCell id="node_nav_saw" value="Masuk ke Fitur SPK Rekomendasi SAW&lt;br&gt;(Melalui Banner SPK Katalog / Menu /saw)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="625" width="240" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 9: RENDER FORM KALKULATOR SAW -->
+    <mxCell id="node_render_saw_ui" value="Memuat Halaman Kalkulator SAW (Filter Tonase&lt;br&gt;&amp;amp; Kontrol Bobot 5 Kriteria)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="622" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 10: ATUR BOBOT & FILTER -->
+    <mxCell id="node_configure_weights" value="Menentukan Filter Tonase &amp;amp; Mengatur Bobot Kriteria&lt;br&gt;(Preset Skenario atau Slider Skala 1 - 4)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="125" y="700" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 11: KLIK HITUNG SAW -->
+    <mxCell id="node_click_calculate_saw" value="Klik Tombol &quot;Hitung Rekomendasi&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="780" width="240" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 12: REQUEST HITUNG SAW -->
+    <mxCell id="node_req_saw" value="Menerima Request Perhitungan SAW&lt;br&gt;&lt;b&gt;POST /api/saw&lt;/b&gt; (Payload Tonase &amp;amp; Bobot)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="855" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 13: NORMALISASI BOBOT KRITERIA -->
+    <mxCell id="node_normalize_weights" value="Normalisasi Bobot Kriteria (c1 - c5)&lt;br&gt;ke Skala Relatif (Total = 1.0)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="935" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 14: QUERY ALTERNATIF UNIT -->
+    <mxCell id="node_query_saw_units" value="Query Unit Alternatif Kategori 'saw'&lt;br&gt;Sesuai Kelas Tonase dari Database MySQL" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="1015" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- DECISION 2: UNIT TONASE DITEMUKAN? -->
+    <mxCell id="node_dec_units_exist" value="Unit Tonase&lt;br&gt;Ditemukan?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="655" y="1095" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR DATA UNIT KOSONG SISTEM -->
+    <mxCell id="node_err_saw_empty_sys" value="Mengembalikan Error 500:&lt;br&gt;&lt;i&gt;&quot;Tidak ada data mesin sesuai kelas&quot;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="455" y="1102" width="175" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR DATA UNIT KOSONG USER -->
+    <mxCell id="node_err_saw_empty_user" value="Melihat Notifikasi Error &amp;amp;&lt;br&gt;Memilih Kelas Tonase Lain" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="1102" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 15: KALKULASI ALGORITMA SAW -->
+    <mxCell id="node_calc_saw_math" value="Eksekusi Algoritma SAW: Normalisasi Matriks&lt;br&gt;(Benefit/Cost), Perkalian Bobot, &amp;amp; Perankingan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="1195" width="270" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 16: SIMPAN RIWAYAT SESI SAW -->
+    <mxCell id="node_save_saw_history" value="Simpan Riwayat Sesi &amp;amp; Skor Alternatif&lt;br&gt;ke Tabel saw_sessions &amp;amp; saw_results" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="1280" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 17: RENDER TABEL HASIL SAW -->
+    <mxCell id="node_render_saw_results" value="Mengembalikan Response 200 OK &amp;amp; Tampilkan&lt;br&gt;Tabel Peringkat Skor Akhir Alternatif" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="1360" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 18: TELAAH HASIL RANKING -->
+    <mxCell id="node_review_saw_results" value="Memeriksa Hasil Perangkingan Unit Terpilih&lt;br&gt;dan Status Rekomendasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="1440" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 19: KLIK DOWNLOAD PDF -->
+    <mxCell id="node_click_download_pdf" value="Klik Tombol &quot;Download PDF&quot;&lt;br&gt;Laporan Rekomendasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="1520" width="240" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- DECISION 3: DATA REKOMENDASI TERSEDIA? -->
+    <mxCell id="node_dec_has_pdf_data" value="Data Hasil&lt;br&gt;SAW Ada?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="195" y="1595" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR PDF USER -->
+    <mxCell id="node_err_pdf_user" value="Menampilkan Peringatan Alert:&lt;br&gt;&lt;i&gt;&quot;Tidak ada data untuk diekspor&quot;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="50" y="1602" width="125" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 20: GENERATE DOKUMEN PDF -->
+    <mxCell id="node_generate_pdf" value="Generate Dokumen PDF Resmi (Kop HeavyCare.ID,&lt;br&gt;Tabel Bobot, Matriks Skor, &amp;amp; Unit Terbaik)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="1600" width="270" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 21: PICU UNDUH PDF OTOMATIS -->
+    <mxCell id="node_trigger_pdf_download" value="Memicu Otomatis Unduh Berkas PDF di Browser&lt;br&gt;&lt;b&gt;Rekomendasi_SAW_HeavyCare.pdf&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="1685" width="260" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 22: CUSTOMER TERIMA PDF -->
+    <mxCell id="node_receive_pdf" value="Menerima &amp;amp; Menyimpan Dokumen PDF&lt;br&gt;Hasil Rekomendasi Pemilihan Unit" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="130" y="1765" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- FINAL NODE -->
+    <mxCell id="node_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="235" y="1845" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- EDGES (ORTHOGONAL CONNECTIONS) -->
+    <!-- Edge 1: Start -> Open Katalog -->
+    <mxCell id="edge_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_start" target="node_open_katalog">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 2: Open Katalog -> Req Katalog (Cross-lane) -->
+    <mxCell id="edge_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_open_katalog" target="node_req_katalog">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 3: Req Katalog -> Render Katalog -->
+    <mxCell id="edge_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_req_katalog" target="node_render_katalog">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 4: Render Katalog -> Select Units (Cross-lane) -->
+    <mxCell id="edge_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_render_katalog" target="node_select_units">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="710" y="293" />
+          <mxPoint x="250" y="293" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 5: Select Units -> Click Compare -->
+    <mxCell id="edge_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_select_units" target="node_click_compare">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 6: Click Compare -> Decision Compare Qty -->
+    <mxCell id="edge_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_click_compare" target="node_dec_compare_qty">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 7: Decision Compare Qty [Tidak] -> Error Compare -->
+    <mxCell id="edge_7_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_dec_compare_qty" target="node_err_compare">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 8: Error Compare -> Select Units (Loopback) -->
+    <mxCell id="edge_8_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_err_compare" target="node_select_units">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="40" y="492" />
+          <mxPoint x="40" y="330" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 9: Decision Compare Qty [Ya] -> Show Compare Modal (Cross-lane) -->
+    <mxCell id="edge_9_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_dec_compare_qty" target="node_show_compare_modal">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 10: Show Compare Modal -> Review Compare (Cross-lane) -->
+    <mxCell id="edge_10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_show_compare_modal" target="node_review_compare">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="710" y="534" />
+          <mxPoint x="250" y="534" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 11: Review Compare -> Nav SPK SAW -->
+    <mxCell id="edge_11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_review_compare" target="node_nav_saw">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 12: Nav SPK SAW -> Render SAW UI (Cross-lane) -->
+    <mxCell id="edge_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_nav_saw" target="node_render_saw_ui">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 13: Render SAW UI -> Configure Weights (Cross-lane) -->
+    <mxCell id="edge_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_render_saw_ui" target="node_configure_weights">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="710" y="686" />
+          <mxPoint x="250" y="686" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 14: Configure Weights -> Click Calculate SAW -->
+    <mxCell id="edge_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_configure_weights" target="node_click_calculate_saw">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 15: Click Calculate SAW -> Req SAW (Cross-lane) -->
+    <mxCell id="edge_15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_click_calculate_saw" target="node_req_saw">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="250" y="840" />
+          <mxPoint x="710" y="840" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 16: Req SAW -> Normalize Weights -->
+    <mxCell id="edge_16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_req_saw" target="node_normalize_weights">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 17: Normalize Weights -> Query SAW Units -->
+    <mxCell id="edge_17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_normalize_weights" target="node_query_saw_units">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 18: Query SAW Units -> Decision Units Exist -->
+    <mxCell id="edge_18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_query_saw_units" target="node_dec_units_exist">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 19: Decision Units Exist [Tidak] -> Error SAW Empty Sys -->
+    <mxCell id="edge_19_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_dec_units_exist" target="node_err_saw_empty_sys">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 20: Error SAW Empty Sys -> Error SAW Empty User (Cross-lane) -->
+    <mxCell id="edge_20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_err_saw_empty_sys" target="node_err_saw_empty_user">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 21: Error SAW Empty User -> Configure Weights (Loopback) -->
+    <mxCell id="edge_21_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_err_saw_empty_user" target="node_configure_weights">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="60" y="1127" />
+          <mxPoint x="60" y="725" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 22: Decision Units Exist [Ya] -> Calc SAW Math -->
+    <mxCell id="edge_22_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_dec_units_exist" target="node_calc_saw_math">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 23: Calc SAW Math -> Save SAW History -->
+    <mxCell id="edge_23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_calc_saw_math" target="node_save_saw_history">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 24: Save SAW History -> Render SAW Results -->
+    <mxCell id="edge_24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_save_saw_history" target="node_render_saw_results">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 25: Render SAW Results -> Review SAW Results (Cross-lane) -->
+    <mxCell id="edge_25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_render_saw_results" target="node_review_saw_results">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="710" y="1425" />
+          <mxPoint x="250" y="1425" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 26: Review SAW Results -> Click Download PDF -->
+    <mxCell id="edge_26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_review_saw_results" target="node_click_download_pdf">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 27: Click Download PDF -> Decision Has PDF Data -->
+    <mxCell id="edge_27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_click_download_pdf" target="node_dec_has_pdf_data">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 28: Decision Has PDF Data [Tidak] -> Error PDF User -->
+    <mxCell id="edge_28_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_dec_has_pdf_data" target="node_err_pdf_user">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 29: Error PDF User -> Review SAW Results (Loopback) -->
+    <mxCell id="edge_29_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_err_pdf_user" target="node_review_saw_results">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="40" y="1627" />
+          <mxPoint x="40" y="1465" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 30: Decision Has PDF Data [Ya] -> Generate PDF (Cross-lane) -->
+    <mxCell id="edge_30_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_dec_has_pdf_data" target="node_generate_pdf">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 31: Generate PDF -> Trigger PDF Download -->
+    <mxCell id="edge_31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_generate_pdf" target="node_trigger_pdf_download">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 32: Trigger PDF Download -> Receive PDF (Cross-lane) -->
+    <mxCell id="edge_32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_trigger_pdf_download" target="node_receive_pdf">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="710" y="1750" />
+          <mxPoint x="250" y="1750" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 33: Receive PDF -> End Node -->
+    <mxCell id="edge_33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_receive_pdf" target="node_end">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

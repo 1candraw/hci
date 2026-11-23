@@ -1,0 +1,323 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="1880" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- SWIMLANE 1: PENGGUNA -->
+    <mxCell id="swimlane_pengguna" value="Pengguna (Customer / Sales / Manager / Operasional)" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="380" height="1780" as="geometry" />
+    </mxCell>
+
+    <!-- SWIMLANE 2: SISTEM HEAVY CARE ID -->
+    <mxCell id="swimlane_sistem" value="Sistem Heavy Care ID (Frontend, Express API &amp; MySQL)" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontStyle=1;fontSize=13;fontColor=#000000;swimlaneFillColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="420" y="40" width="560" height="1780" as="geometry" />
+    </mxCell>
+
+    <!-- INITIAL NODE -->
+    <mxCell id="node_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+      <mxGeometry x="215" y="95" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 1: MEMBUKA HALAMAN LOGIN -->
+    <mxCell id="node_open_login" value="Membuka Halaman Login (/login)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="120" y="155" width="220" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 2: MEMASUKKAN KREDENSIAL -->
+    <mxCell id="node_input_creds" value="Memasukkan Email &amp; Kata Sandi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="120" y="230" width="220" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 3: KLIK LOGIN -->
+    <mxCell id="node_click_login" value="Klik Tombol &quot;Masuk ke Sistem&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="120" y="305" width="220" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 4: SISTEM TERIMA REQUEST LOGIN -->
+    <mxCell id="node_receive_login" value="Menerima Request Login&lt;br&gt;&lt;b&gt;POST /api/auth/login&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="375" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 5: QUERY USER & VERIFIKASI BCRYPT -->
+    <mxCell id="node_verify_creds" value="Query User di Database &amp;&lt;br&gt;Komparasi Hash Password (bcrypt.compare)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="455" width="250" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- DECISION 1: KREDENSIAL VALID? -->
+    <mxCell id="node_decision_login" value="Kredensial&lt;br&gt;Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="645" y="540" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR LOGIN SISTEM -->
+    <mxCell id="node_err_login_sys" value="Mengembalikan Response Error 401&lt;br&gt;&lt;i&gt;&quot;Email atau password salah&quot;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="445" y="545" width="170" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR LOGIN USER -->
+    <mxCell id="node_err_login_user" value="Melihat Notifikasi Kesalahan Login&lt;br&gt;pada Layar Form" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="120" y="545" width="220" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 6: GENERATE JWT TOKEN -->
+    <mxCell id="node_gen_jwt" value="Generate JWT Token &amp;&lt;br&gt;Siapkan Objek Data User" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="645" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 7: RETURN 200 OK LOGIN -->
+    <mxCell id="node_resp_login_ok" value="Mengembalikan Response 200 OK&lt;br&gt;&lt;b&gt;{ success: true, token, user }&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="725" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 8: SIMPAN TOKEN & SYNC AUTHCONTEXT -->
+    <mxCell id="node_store_auth" value="Simpan Token &amp; User ke LocalStorage&lt;br&gt;serta Sinkronisasi State AuthContext" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="580" y="805" width="240" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 9: REDIRECT KE DASHBOARD -->
+    <mxCell id="node_redirect_dash" value="Redirect ke Dashboard Utama &amp;&lt;br&gt;Menampilkan Menu Sesuai Hak Akses Role" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="110" y="890" width="240" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 10: MEMILIH PENGATURAN PROFIL -->
+    <mxCell id="node_nav_profile" value="Memilih Menu &quot;Pengaturan Profil&quot;&lt;br&gt;(Sidebar Navigasi / User Card)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="115" y="975" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 11: GET PROFILE REQUEST -->
+    <mxCell id="node_req_profile" value="Mengirim Request Data Profil&lt;br&gt;&lt;b&gt;GET /api/auth/profile&lt;/b&gt; (Header Bearer Token)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="1050" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 12: VERIFIKASI TOKEN & AMBIL DATA PROFIL DB -->
+    <mxCell id="node_load_profile_db" value="Verifikasi Token JWT &amp;&lt;br&gt;Query Data Profil Pengguna dari Database" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="1130" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 13: RENDER FORM PROFIL -->
+    <mxCell id="node_render_profile_form" value="Memuat Halaman Profil &amp;&lt;br&gt;Mengisi Field Form dengan Data Terkini" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="115" y="1210" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 14: UBAH DATA PROFIL -->
+    <mxCell id="node_edit_profile" value="Mengubah Informasi Profil&lt;br&gt;(Nama Lengkap, No. Telepon, Alamat Domisili)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="110" y="1290" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 15: KLIK SIMPAN PROFIL -->
+    <mxCell id="node_click_save_profile" value="Klik Tombol &quot;Simpan Pembaruan Profil&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="115" y="1370" width="230" height="45" as="geometry" />
+    </mxCell>
+
+    <!-- DECISION 2: NAMA LENGKAP VALID? -->
+    <mxCell id="node_decision_valid_name" value="Nama Lengkap&lt;br&gt;Diisi?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="175" y="1445" width="110" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION ERROR VALIDASI PROFIL USER -->
+    <mxCell id="node_err_profile_user" value="Menampilkan Pesan Validasi:&lt;br&gt;&lt;i&gt;&quot;Nama lengkap wajib diisi&quot;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="50" y="1450" width="105" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 16: REQUEST PUT UPDATE PROFIL -->
+    <mxCell id="node_req_update_profile" value="Mengirim Request Pembaruan Profil&lt;br&gt;&lt;b&gt;PUT /api/auth/profile&lt;/b&gt; (Body Data &amp; Token)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="1450" width="250" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 17: SIMPAN UPDATE KE DB -->
+    <mxCell id="node_save_profile_db" value="Validasi Server &amp; Eksekusi UPDATE&lt;br&gt;Data Pengguna ke Database MySQL" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="575" y="1535" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 18: LOG AUDIT TRAIL -->
+    <mxCell id="node_log_audit" value="Mencatat Aktivitas ke Audit Log&lt;br&gt;&lt;i&gt;(Action: UPDATE_PROFILE)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="1610" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 19: RETURN 200 OK UPDATE PROFIL -->
+    <mxCell id="node_resp_update_ok" value="Mengembalikan Response 200 OK&lt;br&gt;&lt;b&gt;Data Profil Berhasil Diperbarui&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="585" y="1685" width="230" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTION 20: UPDATE LOCAL CONTEXT & TAMPILKAN SUKSES -->
+    <mxCell id="node_update_local_success" value="Perbarui Data di Context &amp; LocalStorage,&lt;br&gt;Tampilkan Notifikasi Sukses Pembaruan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="110" y="1685" width="240" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- FINAL NODE -->
+    <mxCell id="node_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="215" y="1765" width="30" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- EDGES (ORTHOGONAL CONNECTIONS) -->
+    <!-- Edge 1: Start -> Open Login -->
+    <mxCell id="edge_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_start" target="node_open_login">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 2: Open Login -> Input Creds -->
+    <mxCell id="edge_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_open_login" target="node_input_creds">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 3: Input Creds -> Click Login -->
+    <mxCell id="edge_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_input_creds" target="node_click_login">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 4: Click Login -> Receive Login (Cross-lane) -->
+    <mxCell id="edge_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_click_login" target="node_receive_login">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="230" y="362" />
+          <mxPoint x="700" y="362" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 5: Receive Login -> Verify Creds -->
+    <mxCell id="edge_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_receive_login" target="node_verify_creds">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 6: Verify Creds -> Decision Login -->
+    <mxCell id="edge_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_verify_creds" target="node_decision_login">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 7: Decision Login [Tidak] -> Error Login Sys -->
+    <mxCell id="edge_7_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_decision_login" target="node_err_login_sys">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 8: Error Login Sys -> Error Login User (Cross-lane) -->
+    <mxCell id="edge_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_err_login_sys" target="node_err_login_user">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 9: Error Login User -> Input Creds (Loopback) -->
+    <mxCell id="edge_9_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_err_login_user" target="node_input_creds">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="75" y="572" />
+          <mxPoint x="75" y="253" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 10: Decision Login [Ya] -> Generate JWT -->
+    <mxCell id="edge_10_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_decision_login" target="node_gen_jwt">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 11: Generate JWT -> Return 200 OK -->
+    <mxCell id="edge_11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_gen_jwt" target="node_resp_login_ok">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 12: Return 200 OK -> Store Auth -->
+    <mxCell id="edge_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_resp_login_ok" target="node_store_auth">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 13: Store Auth -> Redirect Dashboard (Cross-lane) -->
+    <mxCell id="edge_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_store_auth" target="node_redirect_dash">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="700" y="875" />
+          <mxPoint x="230" y="875" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 14: Redirect Dashboard -> Nav Profile -->
+    <mxCell id="edge_14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_redirect_dash" target="node_nav_profile">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 15: Nav Profile -> Req Profile (Cross-lane) -->
+    <mxCell id="edge_15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_nav_profile" target="node_req_profile">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="230" y="1038" />
+          <mxPoint x="700" y="1038" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 16: Req Profile -> Load Profile DB -->
+    <mxCell id="edge_16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_req_profile" target="node_load_profile_db">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 17: Load Profile DB -> Render Profile Form (Cross-lane) -->
+    <mxCell id="edge_17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_load_profile_db" target="node_render_profile_form">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="700" y="1195" />
+          <mxPoint x="230" y="1195" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 18: Render Profile Form -> Edit Profile -->
+    <mxCell id="edge_18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_render_profile_form" target="node_edit_profile">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 19: Edit Profile -> Click Save Profile -->
+    <mxCell id="edge_19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_edit_profile" target="node_click_save_profile">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 20: Click Save Profile -> Decision Valid Name -->
+    <mxCell id="edge_20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_click_save_profile" target="node_decision_valid_name">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 21: Decision Valid Name [Tidak] -> Error Profile User -->
+    <mxCell id="edge_21_no" value="[Tidak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_decision_valid_name" target="node_err_profile_user">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 22: Error Profile User -> Edit Profile (Loopback) -->
+    <mxCell id="edge_22_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_err_profile_user" target="node_edit_profile">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="45" y="1477" />
+          <mxPoint x="45" y="1315" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Edge 23: Decision Valid Name [Ya] -> Req Update Profile (Cross-lane) -->
+    <mxCell id="edge_23_yes" value="[Ya]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="node_decision_valid_name" target="node_req_update_profile">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 24: Req Update Profile -> Save Profile DB -->
+    <mxCell id="edge_24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_req_update_profile" target="node_save_profile_db">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 25: Save Profile DB -> Log Audit -->
+    <mxCell id="edge_25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_save_profile_db" target="node_log_audit">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 26: Log Audit -> Return 200 OK Update -->
+    <mxCell id="edge_26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_log_audit" target="node_resp_update_ok">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 27: Return 200 OK Update -> Update Local Success (Cross-lane) -->
+    <mxCell id="edge_27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_resp_update_ok" target="node_update_local_success">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Edge 28: Update Local Success -> End Node -->
+    <mxCell id="edge_28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;" edge="1" parent="1" source="node_update_local_success" target="node_end">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

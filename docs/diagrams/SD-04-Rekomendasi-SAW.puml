@@ -1,0 +1,61 @@
+@startuml SD-04-Rekomendasi-SAW
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Customer" as Customer
+participant "Halaman Rekomendasi SAW" as HalamanSAW
+participant "SAWController" as SAWController
+participant "Database" as Database
+
+Customer -> HalamanSAW : Atur bobot kriteria (skala 1-4) & klik Hitung Rekomendasi
+activate HalamanSAW
+
+HalamanSAW -> SAWController : POST /api/saw (filter_kapasitas, bobot_kriteria)
+activate SAWController
+
+SAWController -> Database : SELECT * FROM alat_berat WHERE tipe_katalog = 'saw' AND kapasitas_ton = ?
+activate Database
+
+Database --> SAWController : Data alternatif unit alat berat
+deactivate Database
+
+SAWController -> SAWController : calculate(): Normalisasi bobot, matriks keputusan R, & hitung nilai preferensi V
+
+SAWController -> Database : INSERT INTO saw_sessions & INSERT INTO saw_results (session_id, alat_berat_id, score, ranking)
+activate Database
+
+Database --> SAWController : Konfirmasi data sesi & hasil peringkat tersimpan
+deactivate Database
+
+SAWController --> HalamanSAW : Response JSON (Daftar rekomendasi unit berperingkat / pesan error)
+deactivate SAWController
+
+HalamanSAW --> Customer : Tampilkan tabel peringkat & skor preferensi rekomendasi SAW
+deactivate HalamanSAW
+
+Customer -> HalamanSAW : Klik Unduh Hasil Rekomendasi (PDF)
+activate HalamanSAW
+
+HalamanSAW -> HalamanSAW : generateSAWPDF(): Ekspor matriks & peringkat ke dokumen PDF
+
+HalamanSAW --> Customer : Unduh berkas laporan rekomendasi SAW (.pdf)
+deactivate HalamanSAW
+
+@enduml

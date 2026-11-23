@@ -1,0 +1,59 @@
+@startuml SD-07-Review-Penawaran
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Manager" as Manager
+participant "Halaman Review Penawaran" as HalamanReview
+participant "QuotationController" as QuotationController
+participant "Database" as Database
+
+Manager -> HalamanReview : Pilih keputusan (Setujui atau Tolak beserta alasan) & klik Simpan Keputusan
+activate HalamanReview
+
+HalamanReview -> QuotationController : PUT /api/quotations/:id/review (action, rejection_reason)
+activate QuotationController
+
+QuotationController -> Database : SELECT q.*, a.stock FROM quotations q LEFT JOIN alat_berat a ON q.alat_berat_id = a.id WHERE q.id = ?
+activate Database
+
+Database --> QuotationController : Data pengajuan penawaran & stok unit
+deactivate Database
+
+QuotationController -> QuotationController : reviewPenawaran(): Validasi keputusan (cek ketersediaan unit jika disetujui / validasi alasan wajib jika ditolak)
+
+QuotationController -> Database : UPDATE quotations SET status = ?, manager_id = ?, rejection_reason = ? WHERE id = ?
+activate Database
+
+Database --> QuotationController : Konfirmasi status penawaran berhasil diperbarui
+deactivate Database
+
+QuotationController -> Database : INSERT INTO audit_logs (user_id, action, entity, entity_id, description) VALUES (?, 'UPDATE', 'quotations', ?, ?)
+activate Database
+
+Database --> QuotationController : Konfirmasi catatan audit log tersimpan
+deactivate Database
+
+QuotationController --> HalamanReview : Response JSON (Status penawaran APPROVED / REJECTED berhasil diproses)
+deactivate QuotationController
+
+HalamanReview --> Manager : Tampilkan pesan status penawaran berhasil diperbarui
+deactivate HalamanReview
+
+@enduml

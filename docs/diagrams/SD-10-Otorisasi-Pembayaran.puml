@@ -1,0 +1,59 @@
+@startuml SD-10-Otorisasi-Pembayaran
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Manager" as Manager
+participant "Halaman Otorisasi Pembayaran" as HalamanOtorisasi
+participant "PaymentController" as PaymentController
+participant "Database" as Database
+
+Manager -> HalamanOtorisasi : Cek mutasi rekening & klik Otorisasi Pembayaran
+activate HalamanOtorisasi
+
+HalamanOtorisasi -> PaymentController : PUT /api/quotations/:id/status (status: 'PROSES_OPERASIONAL')
+activate PaymentController
+
+PaymentController -> Database : SELECT q.*, a.stock FROM quotations q LEFT JOIN alat_berat a ON q.alat_berat_id = a.id WHERE q.id = ?
+activate Database
+
+Database --> PaymentController : Data pesanan terverifikasi Sales & ketersediaan stok unit
+deactivate Database
+
+PaymentController -> PaymentController : updateStatusPesanan(): Validasi otorisasi dana masuk, verifikasi status, & inisiasi invoice lunas
+
+PaymentController -> Database : UPDATE alat_berat SET stock = stock - 1, stok = stok - 1 WHERE id = ? AND stock > 0
+activate Database
+
+Database --> PaymentController : Konfirmasi pemotongan stok otomatis (1 unit)
+deactivate Database
+
+PaymentController -> Database : UPDATE quotations SET status = 'PROSES_OPERASIONAL' WHERE id = ?
+activate Database
+
+Database --> PaymentController : Konfirmasi status pesanan lunas & diteruskan ke operasional
+deactivate Database
+
+PaymentController --> HalamanOtorisasi : Response JSON (Pembayaran berhasil diotorisasi, status PROSES_OPERASIONAL)
+deactivate PaymentController
+
+HalamanOtorisasi --> Manager : Tampilkan notifikasi otorisasi sukses & invoice siap diunduh
+deactivate HalamanOtorisasi
+
+@enduml

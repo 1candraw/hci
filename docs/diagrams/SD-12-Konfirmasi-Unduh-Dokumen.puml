@@ -1,0 +1,73 @@
+@startuml SD-12-Konfirmasi-Unduh-Dokumen
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Customer" as Customer
+participant "Halaman Transaksi" as HalamanTransaksi
+participant "DeliveryController" as DeliveryController
+participant "Database" as Database
+
+Customer -> HalamanTransaksi : Klik Konfirmasi Terima Unit
+activate HalamanTransaksi
+
+HalamanTransaksi -> DeliveryController : PUT /api/quotations/:id/receive
+activate DeliveryController
+
+DeliveryController -> Database : UPDATE delivery_orders SET received_by_customer = 1, received_at = NOW() WHERE quotation_id = ?
+activate Database
+
+Database --> DeliveryController : Konfirmasi data penerimaan delivery order tercatat
+deactivate Database
+
+DeliveryController -> Database : UPDATE quotations SET status = 'SELESAI' WHERE id = ?
+activate Database
+
+Database --> DeliveryController : Konfirmasi status pesanan berubah menjadi SELESAI
+deactivate Database
+
+DeliveryController -> DeliveryController : receiveUnit(): Validasi penyelesaian pesanan & inisiasi status penerbitan BAST
+
+DeliveryController --> HalamanTransaksi : Response JSON (Unit berhasil diterima, status pesanan SELESAI)
+deactivate DeliveryController
+
+HalamanTransaksi --> Customer : Tampilkan notifikasi transaksi selesai & tombol Unduh BAST aktif
+deactivate HalamanTransaksi
+
+Customer -> HalamanTransaksi : Klik tombol Unduh BAST (PDF)
+activate HalamanTransaksi
+
+HalamanTransaksi -> DeliveryController : GET /api/quotations/:id
+activate DeliveryController
+
+DeliveryController -> Database : SELECT q.*, d.*, a.name, u.fullname FROM quotations q LEFT JOIN delivery_orders d ON d.quotation_id = q.id LEFT JOIN alat_berat a ON q.alat_berat_id = a.id LEFT JOIN users u ON q.customer_id = u.id WHERE q.id = ?
+activate Database
+
+Database --> DeliveryController : Data lengkap pesanan, unit & data serah terima
+deactivate Database
+
+DeliveryController --> HalamanTransaksi : Response JSON (Detail lengkap pesanan & pengiriman)
+deactivate DeliveryController
+
+HalamanTransaksi -> HalamanTransaksi : generateBASTPDF(): Olah data transaksi menjadi dokumen resmi BAST
+
+HalamanTransaksi --> Customer : Unduh berkas dokumen BAST (.pdf)
+deactivate HalamanTransaksi
+
+@enduml
