@@ -73,10 +73,7 @@ const PublicLayout = () => {
               <span>Pesan</span>
             </a>
 
-            <button onClick={() => navigate('/login')} style={s.loginBtn} title="Masuk ke Portal Internal">
-              <LogIn size={14} strokeWidth={2.2} />
-              <span>Login</span>
-            </button>
+
           </nav>
         </div>
       </header>

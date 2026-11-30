@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="heavy-care-class-diagram" name="Class Diagram">
+    <mxGraphModel dx="1800" dy="2000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cls_role" value="Role" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="260" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_role_body" value="+ id: int PK&lt;br&gt;+ name: string&lt;br&gt;+ created_at: datetime" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_role">
+          <mxGeometry x="0" y="28" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_kategori_alat" value="KategoriAlat" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="60" width="260" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_kategori_alat_body" value="+ id: int PK&lt;br&gt;+ name: string&lt;br&gt;+ description: text&lt;br&gt;+ created_at: datetime" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_kategori_alat">
+          <mxGeometry x="0" y="28" width="260" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_audit_log" value="AuditLog" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="330" width="260" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_audit_log_body" value="+ id: int PK&lt;br&gt;+ user_id: int FK&lt;br&gt;+ action: string&lt;br&gt;+ entity: string&lt;br&gt;+ entity_id: int&lt;br&gt;+ description: text&lt;br&gt;+ old_value: json&lt;br&gt;+ new_value: json&lt;br&gt;+ created_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ logActivity()&lt;br&gt;+ getAllLogs()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_audit_log">
+          <mxGeometry x="0" y="28" width="260" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user" value="User" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="330" width="260" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_user_body" value="+ id: int PK&lt;br&gt;+ role_id: int FK&lt;br&gt;+ fullname: string&lt;br&gt;+ email: string&lt;br&gt;+ password: string&lt;br&gt;+ phone: string&lt;br&gt;+ address: text&lt;br&gt;+ avatar_url: text&lt;br&gt;+ is_active: bool&lt;br&gt;+ created_at: datetime&lt;br&gt;+ updated_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ login()&lt;br&gt;+ register()&lt;br&gt;+ updateProfile()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_user">
+          <mxGeometry x="0" y="28" width="260" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_stock_request" value="StockRequest" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="330" width="260" height="322" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_stock_request_body" value="+ id: int PK&lt;br&gt;+ alat_berat_id: int FK&lt;br&gt;+ requested_by: int FK&lt;br&gt;+ type: enum&lt;br&gt;+ jumlah: int&lt;br&gt;+ alasan: text&lt;br&gt;+ status: enum&lt;br&gt;+ reviewed_by: int FK&lt;br&gt;+ rejection_reason: text&lt;br&gt;+ created_at: datetime&lt;br&gt;+ updated_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ createRequest()&lt;br&gt;+ approveRequest()&lt;br&gt;+ rejectRequest()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_stock_request">
+          <mxGeometry x="0" y="28" width="260" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_alat_berat" value="AlatBerat" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="330" width="260" height="502" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_alat_berat_body" value="+ id: int PK&lt;br&gt;+ kategori_id: int FK&lt;br&gt;+ tipe_katalog: enum&lt;br&gt;+ name: string&lt;br&gt;+ brand: string&lt;br&gt;+ model: string&lt;br&gt;+ harga: decimal&lt;br&gt;+ tenaga_mesin: int&lt;br&gt;+ kapasitas_bucket: decimal&lt;br&gt;+ kedalaman_gali: decimal&lt;br&gt;+ berat_operasional: decimal&lt;br&gt;+ kapasitas_ton: int&lt;br&gt;+ stock: int&lt;br&gt;+ stok: int&lt;br&gt;+ image_url: text&lt;br&gt;+ description: text&lt;br&gt;+ status_approval: enum&lt;br&gt;+ created_by: int FK&lt;br&gt;+ approved_by: int FK&lt;br&gt;+ created_at: datetime&lt;br&gt;+ updated_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ getAlatBerat()&lt;br&gt;+ addAlatBerat()&lt;br&gt;+ approveAlatBerat()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_alat_berat">
+          <mxGeometry x="0" y="28" width="260" height="474" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_saw_session" value="SawSession" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="790" width="260" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_saw_session_body" value="+ id: int PK&lt;br&gt;+ user_id: int FK&lt;br&gt;+ harga_weight: decimal&lt;br&gt;+ tenaga_mesin_weight: decimal&lt;br&gt;+ kapasitas_bucket_weight: decimal&lt;br&gt;+ kedalaman_gali_weight: decimal&lt;br&gt;+ berat_operasional_weight: decimal&lt;br&gt;+ kapasitas_ton_weight: decimal&lt;br&gt;+ created_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ calculate()&lt;br&gt;+ getRecommendations()&lt;br&gt;+ downloadSAWReport()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_saw_session">
+          <mxGeometry x="0" y="28" width="260" height="258" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_saw_result" value="SawResult" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="800" width="260" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_saw_result_body" value="+ id: int PK&lt;br&gt;+ saw_session_id: int FK&lt;br&gt;+ alat_berat_id: int FK&lt;br&gt;+ score: decimal&lt;br&gt;+ ranking: int&lt;br&gt;+ created_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ calculateSAW()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_saw_result">
+          <mxGeometry x="0" y="28" width="260" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_unit_checklist" value="UnitChecklist" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1230" width="260" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_unit_checklist_body" value="+ id: int PK&lt;br&gt;+ quotation_id: int FK&lt;br&gt;+ operator_id: int FK&lt;br&gt;+ engine_check: bool&lt;br&gt;+ hydraulic_check: bool&lt;br&gt;+ bucket_check: bool&lt;br&gt;+ body_check: bool&lt;br&gt;+ undercarriage_check: bool&lt;br&gt;+ accessories_check: bool&lt;br&gt;+ notes: text&lt;br&gt;+ checklist_data: text&lt;br&gt;+ created_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ submitChecklistPDI()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_unit_checklist">
+          <mxGeometry x="0" y="28" width="260" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_quotation" value="Quotation" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1230" width="260" height="664" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_quotation_body" value="+ id: int PK&lt;br&gt;+ nomor_pemesanan: string&lt;br&gt;+ customer_id: int FK&lt;br&gt;+ alat_berat_id: int FK&lt;br&gt;+ sales_id: int FK&lt;br&gt;+ manager_id: int FK&lt;br&gt;+ sumber_pesanan: enum&lt;br&gt;+ saw_result_id: int FK&lt;br&gt;+ metode_pembayaran: enum&lt;br&gt;+ harga_penawaran: decimal&lt;br&gt;+ ongkos_kirim: decimal&lt;br&gt;+ diskon: decimal&lt;br&gt;+ status: enum&lt;br&gt;+ catatan: text&lt;br&gt;+ rejection_reason: text&lt;br&gt;+ guest_name: string&lt;br&gt;+ guest_company: string&lt;br&gt;+ guest_phone: string&lt;br&gt;+ guest_email: string&lt;br&gt;+ guest_location: text&lt;br&gt;+ dp_bank_name: string&lt;br&gt;+ dp_account_number: string&lt;br&gt;+ dp_account_name: string&lt;br&gt;+ dp_proof_url: text&lt;br&gt;+ dp_amount: decimal&lt;br&gt;+ dp_paid_at: datetime&lt;br&gt;+ payment_reject_reason: text&lt;br&gt;+ payment_rejected_at: datetime&lt;br&gt;+ created_at: datetime&lt;br&gt;+ updated_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ createQuotation()&lt;br&gt;+ submitPenawaran()&lt;br&gt;+ reviewPenawaran()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_quotation">
+          <mxGeometry x="0" y="28" width="260" height="636" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_delivery_order" value="DeliveryOrder" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1230" width="260" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_delivery_order_body" value="+ id: int PK&lt;br&gt;+ quotation_id: int FK&lt;br&gt;+ surat_jalan_number: string&lt;br&gt;+ driver_name: string&lt;br&gt;+ vehicle_number: string&lt;br&gt;+ destination: text&lt;br&gt;+ notes: text&lt;br&gt;+ received_by_customer: bool&lt;br&gt;+ received_at: datetime&lt;br&gt;+ created_at: datetime&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:6px 0;&quot;&gt;+ createDeliveryOrder()&lt;br&gt;+ receiveUnit()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#808080;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="cls_delivery_order">
+          <mxGeometry x="0" y="28" width="260" height="258" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_role_user" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_role" target="cls_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_role_user_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_role_user">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_role_user_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_role_user">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_audit" value="mencatat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.416;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_user" target="cls_audit_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_audit_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_audit">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_audit_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_audit">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_kategori_alat" value="mengelompokkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_kategori_alat" target="cls_alat_berat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_kategori_alat_src" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_kategori_alat">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_kategori_alat_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_kategori_alat">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_stockreq" value="mengajukan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_user" target="cls_stock_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_stockreq_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_stockreq">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_stockreq_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_stockreq">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_stockreq" value="memuat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.321;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_alat_berat" target="cls_stock_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_alat_stockreq_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_alat_stockreq">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_stockreq_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_alat_stockreq">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_sawsession" value="menjalankan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_user" target="cls_saw_session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_sawsession_src" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_sawsession">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_sawsession_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_sawsession">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sawsession_sawresult" value="menghasilkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.378;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_saw_session" target="cls_saw_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_sawsession_sawresult_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sawsession_sawresult">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sawsession_sawresult_tgt" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sawsession_sawresult">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_sawresult" value="dievaluasi_pada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_alat_berat" target="cls_saw_result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1465" y="898" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_sawresult_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_alat_sawresult">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_sawresult_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_alat_sawresult">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_checklist" value="menginspeksi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.683;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_user" target="cls_unit_checklist">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="550" />
+              <mxPoint x="390" y="680" />
+              <mxPoint x="210" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_checklist_src" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_checklist">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_checklist_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_checklist">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_quotation" value="mengajukan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.854;exitDx=0;exitDy=0;entryX=0;entryY=0.151;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_user" target="cls_quotation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="605" />
+              <mxPoint x="455" y="1330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_quotation_src" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_quotation">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_quotation_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_quotation">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sawresult_quotation" value="menggunakan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_saw_result" target="cls_quotation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="1150" />
+              <mxPoint x="689" y="1150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sawresult_quotation_src" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sawresult_quotation">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_sawresult_quotation_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_sawresult_quotation">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_quotation_checklist" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.763;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_quotation" target="cls_unit_checklist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_quotation_checklist_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_quotation_checklist">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_quotation_checklist_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_quotation_checklist">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_quotation_delivery" value="menerbitkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.215;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_quotation" target="cls_delivery_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_quotation_delivery_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_quotation_delivery">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_quotation_delivery_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_quotation_delivery">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_quotation" value="memuat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#333333;strokeWidth=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_alat_berat" target="cls_quotation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1569" y="1662" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_quotation_src" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_alat_quotation">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_alat_quotation_tgt" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_alat_quotation">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

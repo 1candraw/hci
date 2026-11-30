@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"
+  xmlns="http://www.w3.org/TR/REC-html40" lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Spesifikasi Tabel Basis Data - Heavy Care ID</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 3cm 3cm 3cm 4cm;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      color: #000000;
+      background-color: #FFFFFF;
+      line-height: 1.5;
+      margin: 24px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      border: 1px solid #000000;
+      margin-bottom: 28px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      color: #000000;
+    }
+
+    th {
+      background-color: #BFBFBF;
+      text-align: center;
+      font-weight: normal;
+      border: 1px solid #000000;
+      padding: 6px 8px;
+    }
+
+    td {
+      background-color: #FFFFFF;
+      text-align: left;
+      border: 1px solid #000000;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : roles<br>
+      Isi : Menyimpan data master peran dan hak akses pengguna pada sistem<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.1</b> : Spesifikasi Tabel Role Pengguna
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik peran pengguna (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            50</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama peran akses pengguna (Customer, Sales, Manager, Operasional, Admin)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembuatan data peran pengguna</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : users<br>
+      Isi : Menyimpan data akun, kredensial autentikasi, dan profil pengguna<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.2</b> : Spesifikasi Tabel Pengguna
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik pengguna (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            role_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode peran akses pengguna (<i>Foreign key</i> dari tabel roles)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            fullname</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama lengkap pengguna</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            email</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Alamat surel unik untuk autentikasi pengguna</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            password</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            255</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kata sandi akun yang telah dienkripsi (<i>hash</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            phone</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            20</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nomor telepon aktif pengguna</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            address</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Alamat lengkap pengguna atau instansi</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            avatar_url</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Tautan berkas foto profil pengguna</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            is_active</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status keaktifan akun pengguna (1 aktif, 0 nonaktif)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembuatan akun pengguna</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            updated_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembaruan terakhir data profil pengguna</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : audit_logs<br>
+      Isi : Menyimpan riwayat jejak aktivitas pengguna terhadap data pada sistem<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.3</b> : Spesifikasi Tabel Audit Log
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik riwayat aktivitas (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            user_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode pengguna pelaku aktivitas (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            action</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Jenis aksi yang dilakukan (INSERT, UPDATE, DELETE, UPDATE_PROFILE)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            entity</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            50</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama tabel atau entitas yang dimodifikasi</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            entity_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode identifikasi baris data pada entitas terkait</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            description</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Uraian rincian aktivitas yang tercatat pada sistem</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            old_value</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            json</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Data sebelum perubahan dalam format JSON</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            new_value</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            json</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Data sesudah perubahan dalam format JSON</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pencatatan log aktivitas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : kategori_alat<br>
+      Isi : Menyimpan data master pengelompokan kategori unit alat berat<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.4</b> : Spesifikasi Tabel Kategori Alat
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik kategori alat berat (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama kategori alat berat (misal: Excavator)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            description</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Deskripsi penjelasan kategori alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembuatan data kategori</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : alat_berat<br>
+      Isi : Menyimpan data master katalog, spesifikasi teknis kriteria SAW, stok, dan status persetujuan unit alat
+      berat<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.5</b> : Spesifikasi Tabel Alat Berat
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik unit alat berat (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kategori_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode kategori alat berat (<i>Foreign key</i> dari tabel kategori_alat)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            tipe_katalog</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Jenis penayangan katalog unit ('saw', 'umum')</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            150</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama jenis unit alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            brand</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama merek pabrikan alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            model</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Tipe atau nomor seri model alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            harga</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            15,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Harga jual standar unit alat berat sebagai kriteria <i>cost</i> SAW</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            tenaga_mesin</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Daya tenaga mesin unit (HP) sebagai kriteria <i>benefit</i> SAW</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kapasitas_bucket</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            10,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kapasitas <i>bucket</i> (m3) sebagai kriteria <i>benefit</i> SAW</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kedalaman_gali</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            10,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kedalaman gali maksimal (mm) sebagai kriteria <i>benefit</i> SAW</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            berat_operasional</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            10,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Berat operasional unit (kg) sebagai kriteria <i>cost</i> SAW</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kapasitas_ton</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kelas kapasitas tonase alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            stock</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Jumlah ketersediaan stok unit (kolom sinkronisasi)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            stok</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Jumlah ketersediaan stok fisik unit aktif</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            image_url</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Tautan berkas gambar visual unit alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            description</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Deskripsi spesifikasi teknis tambahan unit</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            status_approval</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status verifikasi unit ('pending', 'approved', 'rejected', 'pending_delete')</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_by</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode pengguna pembuat data unit (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            approved_by</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode Manager penyetuju data unit (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu penambahan data unit alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            updated_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembaruan terakhir data unit alat berat</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : stock_requests<br>
+      Isi : Menyimpan data pengajuan penyesuaian stok unit oleh Sales beserta status persetujuan Manager<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.6</b> : Spesifikasi Tabel Permohonan Stok
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik permohonan stok (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            alat_berat_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unit alat berat terkait (<i>Foreign key</i> dari tabel alat_berat)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            requested_by</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode Sales pengaju permohonan stok (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            type</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Tipe penyesuaian stok ('TAMBAH', 'KURANG', 'SET_STOK')</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            jumlah</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Jumlah unit yang diajukan dalam permohonan penyesuaian stok</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            alasan</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Alasan pengajuan perubahan stok oleh Sales</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            status</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status persetujuan permohonan ('PENDING', 'APPROVED', 'REJECTED')</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            reviewed_by</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode Manager pemeriksa permohonan (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            rejection_reason</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Catatan alasan penolakan permohonan stok oleh Manager</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembuatan permohonan stok</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            updated_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembaruan keputusan permohonan stok</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : saw_sessions<br>
+      Isi : Menyimpan riwayat sesi masukan bobot preferensi kriteria pada perhitungan SPK metode SAW<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.7</b> : Spesifikasi Tabel Sesi Perhitungan SAW
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik sesi perhitungan SAW (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            user_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode pengguna yang menjalankan perhitungan (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            harga_weight</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            5,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Bobot tingkat kepentingan kriteria harga</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            tenaga_mesin_weight</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            5,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Bobot tingkat kepentingan kriteria tenaga mesin</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kapasitas_bucket_weight</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            5,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Bobot tingkat kepentingan kriteria kapasitas <i>bucket</i></td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kedalaman_gali_weight</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            5,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Bobot tingkat kepentingan kriteria kedalaman gali</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            berat_operasional_weight</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            5,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Bobot tingkat kepentingan kriteria berat operasional</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            kapasitas_ton_weight</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            5,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Bobot preferensi kelas kapasitas tonase</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pelaksanaan sesi perhitungan SAW</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : saw_results<br>
+      Isi : Menyimpan nilai skor preferensi akhir dan urutan peringkat unit hasil perhitungan SAW<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.8</b> : Spesifikasi Tabel Hasil Rekomendasi SAW
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik hasil perhitungan SAW (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            saw_session_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode sesi perhitungan SAW (<i>Foreign key</i> dari tabel saw_sessions)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            alat_berat_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode alternatif unit yang dievaluasi (<i>Foreign key</i> dari tabel alat_berat)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            score</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            10,4</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nilai skor akhir hasil normalisasi dan pembobotan SAW</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            ranking</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Posisi peringkat rekomendasi unit pada sesi terkait</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu penyimpanan hasil pemeringkatan SAW</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : quotations<br>
+      Isi : Menyimpan data transaksi pengajuan pesanan, penawaran harga, review Manager, serta pembayaran pelanggan<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.9</b> : Spesifikasi Tabel Pemesanan dan Penawaran
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik transaksi pemesanan dan penawaran (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            nomor_pemesanan</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            50</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nomor kode unik dokumen pemesanan (PO/RFQ)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            customer_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode akun pelanggan pemesan (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            alat_berat_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unit alat berat yang dipesan (<i>Foreign key</i> dari tabel alat_berat)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            sales_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode Sales pembuat penawaran harga (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            manager_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode Manager penyetuju penawaran harga (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            sumber_pesanan</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Jalur asal pengajuan pesanan ('katalog', 'saw', 'guest')</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            saw_result_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode rujukan hasil rekomendasi SAW (<i>Foreign key</i> dari tabel saw_results)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            metode_pembayaran</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Metode pembayaran pesanan ('cash', 'credit')</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            harga_penawaran</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            15,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nominal harga penawaran unit yang diajukan Sales</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            ongkos_kirim</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            15,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nominal biaya pengiriman unit ke lokasi tujuan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            diskon</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            15,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nominal potongan harga pada penawaran</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            status</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            enum</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status tahapan transaksi ('PENDING', 'MENUNGGU_APPROVAL', 'APPROVED', 'REJECTED', 'DP_DIBAYAR',
+            'PEMBAYARAN_DITOLAK', 'VERIFIKASI_DP_SALES', 'PROSES_OPERASIONAL', 'SIAP_KIRIM', 'PENGIRIMAN', 'SELESAI')
+          </td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            catatan</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Catatan kebutuhan tambahan dari pelanggan saat pemesanan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            rejection_reason</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Catatan alasan penolakan penawaran harga oleh Manager</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            guest_name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            150</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama lengkap pemesan tamu tanpa akun (<i>guest</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            guest_company</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            150</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama perusahaan pemesan jalur tamu</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            guest_phone</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            30</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nomor telepon atau WhatsApp pemesan jalur tamu</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            guest_email</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            150</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Alamat surel pemesan jalur tamu</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            guest_location</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Alamat lokasi proyek pemesan jalur tamu</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            dp_bank_name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama bank pengirim pada bukti pembayaran pelanggan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            dp_account_number</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nomor rekening pengirim pembayaran pelanggan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            dp_account_name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            150</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama pemilik rekening pengirim pembayaran</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            dp_proof_url</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Tautan berkas bukti transfer pembayaran</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            dp_amount</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            decimal</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            15,2</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nominal pembayaran yang ditransfer oleh pelanggan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            dp_paid_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu unggah bukti pembayaran oleh pelanggan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            payment_reject_reason</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Catatan alasan penolakan bukti bayar oleh Sales</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            payment_rejected_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            datetime</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu penolakan bukti pembayaran oleh Sales</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pengajuan pesanan awal</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            updated_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pembaruan terakhir data pesanan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : unit_checklists<br>
+      Isi : Menyimpan data formulir pemeriksaan teknis kelayakan unit sebelum pengiriman oleh staf operasional<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.10</b> : Spesifikasi Tabel Inspeksi PDI Unit
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik formulir inspeksi PDI (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            quotation_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode pesanan yang diperiksa (<i>Foreign key</i> dari tabel quotations)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            operator_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode staf operasional pemeriksa (<i>Foreign key</i> dari tabel users)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            engine_check</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status kelayakan pemeriksaan mesin utama (1 lolos, 0 tidak)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            hydraulic_check</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status kelayakan sistem hidrolik (1 lolos, 0 tidak)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            bucket_check</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status kelayakan fungsi <i>bucket</i> (1 lolos, 0 tidak)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            body_check</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status kelayakan bodi dan struktur rangka (1 lolos, 0 tidak)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            undercarriage_check</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status kelayakan komponen <i>undercarriage</i> (1 lolos, 0 tidak)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            accessories_check</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status kelengkapan aksesoris dan perkakas (1 lolos, 0 tidak)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            notes</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Catatan teknis atau temuan selama proses inspeksi PDI</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            checklist_data</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            longtext</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Data lengkap seluruh butir pemeriksaan PDI dalam format JSON</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu pelaksanaan dan penyimpanan hasil inspeksi PDI</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-section" style="margin-bottom: 28px;">
+    <p
+      style="margin: 0 0 8px 0; text-align: left; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      Nama tabel : delivery_orders<br>
+      Isi : Menyimpan data dokumen Surat Jalan pengiriman armada dan konfirmasi penerimaan unit (BAST)<br>
+      Media : <i>Harddisk</i><br>
+      <i>Primary key</i> : id
+    </p>
+    <p
+      style="margin: 10px 0 8px 0; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <b>Tabel 4.11</b> : Spesifikasi Tabel Surat Jalan Pengiriman
+    </p>
+    <table
+      style="border-collapse: collapse; width: 100%; border: 1px solid #000000; margin-bottom: 28px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+      <thead>
+        <tr>
+          <th bgcolor="#BFBFBF"
+            style="width: 24%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Field</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 13%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Type</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 10%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Length</th>
+          <th bgcolor="#BFBFBF"
+            style="width: 53%; background-color: #BFBFBF; text-align: center; font-weight: normal; border: 1px solid #000000; padding: 6px 8px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode unik dokumen pengiriman unit (<i>Primary key</i>)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            quotation_id</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            int</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            11</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Kode pesanan yang dikirimkan (<i>Foreign key</i> dari tabel quotations)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            surat_jalan_number</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nomor resmi dokumen Surat Jalan pengiriman</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            driver_name</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            100</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nama pengemudi kendaraan pengangkut alat berat</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            vehicle_number</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            varchar</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            50</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Nomor polisi armada pengangkut unit</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            destination</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Alamat tujuan pengiriman lokasi proyek pelanggan</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            notes</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            text</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Catatan tambahan pengiriman logistik</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            received_by_customer</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            boolean</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            1</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Status konfirmasi penerimaan unit oleh pelanggan (1 diterima, 0 belum)</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            received_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu konfirmasi serah terima unit sebagai dasar penerbitan BAST</td>
+        </tr>
+        <tr>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            created_at</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            timestamp</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            -</td>
+          <td
+            style="background-color: #FFFFFF; text-align: left; border: 1px solid #000000; padding: 6px 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000000;">
+            Waktu penerbitan Surat Jalan pengiriman</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+@startuml SD-15-Analitik-Audit-Log
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Manager" as Manager
+participant "Halaman Dashboard & Audit" as HalamanDashboard
+participant "DashboardController" as DashboardController
+participant "Database" as Database
+
+Manager -> HalamanDashboard : Buka menu Dashboard Monitoring Analitik
+activate HalamanDashboard
+
+HalamanDashboard -> DashboardController : GET /api/dashboard
+activate DashboardController
+
+DashboardController -> Database : SELECT COUNT(*), SUM(harga_penawaran) FROM alat_berat, quotations, users
+activate Database
+
+Database --> DashboardController : Data ringkasan metrik KPI & total pendapatan
+deactivate Database
+
+DashboardController -> Database : SELECT status, COUNT(*) FROM quotations GROUP BY status & tren bulanan
+activate Database
+
+Database --> DashboardController : Data distribusi status, brand, tonase & transaksi terbaru
+deactivate Database
+
+DashboardController -> DashboardController : getDashboard(): Agregasi metrik KPI, grafik distribusi & top 3 rekomendasi SAW
+
+DashboardController --> HalamanDashboard : Response JSON (Data ringkasan analitik dashboard / pesan gagal)
+deactivate DashboardController
+
+HalamanDashboard --> Manager : Tampilkan grafik analitik, kartu KPI & transaksi terbaru
+deactivate HalamanDashboard
+
+Manager -> HalamanDashboard : Buka menu Audit Log Aktivitas
+activate HalamanDashboard
+
+HalamanDashboard -> DashboardController : GET /api/audit
+activate DashboardController
+
+DashboardController -> DashboardController : getAllLogs(): Validasi hak akses role Manager
+
+DashboardController -> Database : SELECT a.*, u.fullname, r.name FROM audit_logs a JOIN users u JOIN roles r ORDER BY a.created_at DESC LIMIT 200
+activate Database
+
+Database --> DashboardController : Daftar 200 riwayat log aktivitas terbaru
+deactivate Database
+
+DashboardController --> HalamanDashboard : Response JSON (Daftar riwayat audit log / akses ditolak)
+deactivate DashboardController
+
+HalamanDashboard --> Manager : Tampilkan tabel riwayat jejak audit aktivitas sistem
+deactivate HalamanDashboard
+
+@enduml

@@ -1,0 +1,97 @@
+@startuml SD-14-Approval-Unit-Stok
+
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam roundcorner 0
+skinparam sequenceArrowThickness 1
+skinparam sequenceMessageAlign center
+skinparam participant {
+BackgroundColor White
+BorderColor Black
+}
+skinparam actor {
+BackgroundColor White
+BorderColor Black
+}
+skinparam sequence {
+LifeLineBorderColor Black
+LifeLineBackgroundColor White
+ArrowColor Black
+}
+
+actor "Manager" as Manager
+participant "Halaman Master Unit" as HalamanUnit
+participant "UnitController" as UnitController
+participant "Database" as Database
+
+Manager -> HalamanUnit : Tinjau draf unit & klik Setujui Unit
+activate HalamanUnit
+
+HalamanUnit -> UnitController : PUT /api/alat-berat/approve/:id
+activate UnitController
+
+UnitController -> Database : SELECT * FROM alat_berat WHERE id = ?
+activate Database
+
+Database --> UnitController : Data unit & status_approval (pending)
+deactivate Database
+
+UnitController -> UnitController : approveAlatBerat(): Validasi role Manager & status pengajuan unit
+
+UnitController -> Database : UPDATE alat_berat SET status_approval = 'approved', approved_by = ? WHERE id = ?
+activate Database
+
+Database --> UnitController : Konfirmasi status unit disetujui
+deactivate Database
+
+UnitController -> Database : INSERT INTO audit_logs (user_id, action, entity, entity_id, description)
+activate Database
+
+Database --> UnitController : Konfirmasi audit log tercatat
+deactivate Database
+
+UnitController --> HalamanUnit : Response JSON (Unit berhasil disetujui / gagal)
+deactivate UnitController
+
+HalamanUnit --> Manager : Tampilkan notifikasi unit aktif di katalog
+deactivate HalamanUnit
+
+Manager -> HalamanUnit : Tinjau permohonan stok & klik Setujui Stok
+activate HalamanUnit
+
+HalamanUnit -> UnitController : PUT /api/stock-requests/:id/approve
+activate UnitController
+
+UnitController -> Database : SELECT sr.*, a.stok FROM stock_requests sr JOIN alat_berat a WHERE sr.id = ?
+activate Database
+
+Database --> UnitController : Data permohonan stok & jumlah stok saat ini
+deactivate Database
+
+UnitController -> UnitController : approveRequest(): Validasi role Manager & hitung stok baru (TAMBAH/KURANG/SET_STOK)
+
+UnitController -> Database : UPDATE alat_berat SET stok = ?, stock = ? WHERE id = ?
+activate Database
+
+Database --> UnitController : Konfirmasi stok unit diperbarui
+deactivate Database
+
+UnitController -> Database : UPDATE stock_requests SET status = 'APPROVED', reviewed_by = ?, updated_at = NOW() WHERE id = ?
+activate Database
+
+Database --> UnitController : Konfirmasi status permohonan APPROVED
+deactivate Database
+
+UnitController -> Database : INSERT INTO audit_logs (user_id, action, entity, entity_id, description)
+activate Database
+
+Database --> UnitController : Konfirmasi audit log tercatat
+deactivate Database
+
+UnitController --> HalamanUnit : Response JSON (Permohonan disetujui & stok diperbarui / gagal)
+deactivate UnitController
+
+HalamanUnit --> Manager : Tampilkan notifikasi stok unit berhasil diperbarui
+deactivate HalamanUnit
+
+@enduml

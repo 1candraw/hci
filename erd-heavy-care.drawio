@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="erd-heavy-care-id" name="ERD Heavy Care ID">
+    <mxGraphModel dx="1860" dy="1940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tbl_roles" value="roles" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="60" width="270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_roles_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;name : varchar(50)&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_roles">
+          <mxGeometry x="0" y="28" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_kategori_alat" value="kategori_alat" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="60" width="270" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_kategori_alat_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;name : varchar(100)&lt;br&gt;description : text&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_kategori_alat">
+          <mxGeometry x="0" y="28" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_audit_logs" value="audit_logs" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="330" width="270" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_audit_logs_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; user_id : int(11)&lt;br&gt;action : varchar(100)&lt;br&gt;entity : varchar(50)&lt;br&gt;entity_id : int(11)&lt;br&gt;description : text&lt;br&gt;old_value : json&lt;br&gt;new_value : json&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_audit_logs">
+          <mxGeometry x="0" y="28" width="270" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_users" value="users" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="330" width="270" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_users_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; role_id : int(11)&lt;br&gt;fullname : varchar(100)&lt;br&gt;email : varchar(100)&lt;br&gt;password : varchar(255)&lt;br&gt;phone : varchar(20)&lt;br&gt;address : text&lt;br&gt;avatar_url : text&lt;br&gt;is_active : boolean(1)&lt;br&gt;created_at : timestamp&lt;br&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_users">
+          <mxGeometry x="0" y="28" width="270" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stock_requests" value="stock_requests" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="330" width="270" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stock_requests_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; alat_berat_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; requested_by : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; reviewed_by : int(11)&lt;br&gt;type : enum&lt;br&gt;jumlah : int(11)&lt;br&gt;alasan : text&lt;br&gt;status : enum&lt;br&gt;rejection_reason : text&lt;br&gt;created_at : timestamp&lt;br&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_stock_requests">
+          <mxGeometry x="0" y="28" width="270" height="226" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_alat_berat" value="alat_berat" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="330" width="270" height="434" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_alat_berat_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; kategori_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; created_by : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; approved_by : int(11)&lt;br&gt;tipe_katalog : enum&lt;br&gt;name : varchar(150)&lt;br&gt;brand : varchar(100)&lt;br&gt;model : varchar(100)&lt;br&gt;harga : decimal(15,2)&lt;br&gt;tenaga_mesin : int(11)&lt;br&gt;kapasitas_bucket : decimal(10,2)&lt;br&gt;kedalaman_gali : decimal(10,2)&lt;br&gt;berat_operasional : decimal(10,2)&lt;br&gt;kapasitas_ton : int(11)&lt;br&gt;stock : int(11)&lt;br&gt;stok : int(11)&lt;br&gt;image_url : text&lt;br&gt;description : text&lt;br&gt;status_approval : enum&lt;br&gt;created_at : timestamp&lt;br&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_alat_berat">
+          <mxGeometry x="0" y="28" width="270" height="406" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_saw_sessions" value="saw_sessions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="750" width="270" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_saw_sessions_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; user_id : int(11)&lt;br&gt;harga_weight : decimal(5,2)&lt;br&gt;tenaga_mesin_weight : decimal(5,2)&lt;br&gt;kapasitas_bucket_weight : decimal(5,2)&lt;br&gt;kedalaman_gali_weight : decimal(5,2)&lt;br&gt;berat_operasional_weight : decimal(5,2)&lt;br&gt;kapasitas_ton_weight : decimal(5,2)&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_saw_sessions">
+          <mxGeometry x="0" y="28" width="270" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_saw_results" value="saw_results" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="770" width="270" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_saw_results_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; saw_session_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; alat_berat_id : int(11)&lt;br&gt;score : decimal(10,4)&lt;br&gt;ranking : int(11)&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_saw_results">
+          <mxGeometry x="0" y="28" width="270" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_unit_checklists" value="unit_checklists" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1200" width="270" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_unit_checklists_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; quotation_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; operator_id : int(11)&lt;br&gt;engine_check : boolean(1)&lt;br&gt;hydraulic_check : boolean(1)&lt;br&gt;bucket_check : boolean(1)&lt;br&gt;body_check : boolean(1)&lt;br&gt;undercarriage_check : boolean(1)&lt;br&gt;accessories_check : boolean(1)&lt;br&gt;notes : text&lt;br&gt;checklist_data : longtext&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_unit_checklists">
+          <mxGeometry x="0" y="28" width="270" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_quotations" value="quotations" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="1200" width="270" height="596" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_quotations_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; customer_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; alat_berat_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; sales_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; manager_id : int(11)&lt;br&gt;&lt;b&gt;[FK]&lt;/b&gt; saw_result_id : int(11)&lt;br&gt;nomor_pemesanan : varchar(50)&lt;br&gt;sumber_pesanan : enum&lt;br&gt;metode_pembayaran : enum&lt;br&gt;harga_penawaran : decimal(15,2)&lt;br&gt;ongkos_kirim : decimal(15,2)&lt;br&gt;diskon : decimal(15,2)&lt;br&gt;status : enum&lt;br&gt;catatan : text&lt;br&gt;rejection_reason : text&lt;br&gt;guest_name : varchar(150)&lt;br&gt;guest_company : varchar(150)&lt;br&gt;guest_phone : varchar(30)&lt;br&gt;guest_email : varchar(150)&lt;br&gt;guest_location : text&lt;br&gt;dp_bank_name : varchar(100)&lt;br&gt;dp_account_number : varchar(100)&lt;br&gt;dp_account_name : varchar(150)&lt;br&gt;dp_proof_url : text&lt;br&gt;dp_amount : decimal(15,2)&lt;br&gt;dp_paid_at : timestamp&lt;br&gt;payment_reject_reason : text&lt;br&gt;payment_rejected_at : datetime&lt;br&gt;created_at : timestamp&lt;br&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_quotations">
+          <mxGeometry x="0" y="28" width="270" height="568" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_delivery_orders" value="delivery_orders" style="swimlane;fontStyle=1;align=center;verticalAlign=top;startSize=28;collapsible=0;rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E2E2;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="1200" width="270" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_delivery_orders_body" value="&lt;b&gt;[PK]&lt;/b&gt; id : int(11)&lt;hr style=&quot;border:0;border-top:1px solid #808080;margin:5px 0;&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt; quotation_id : int(11)&lt;br&gt;surat_jalan_number : varchar(100)&lt;br&gt;driver_name : varchar(100)&lt;br&gt;vehicle_number : varchar(50)&lt;br&gt;destination : text&lt;br&gt;notes : text&lt;br&gt;received_by_customer : boolean(1)&lt;br&gt;received_at : timestamp&lt;br&gt;created_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#FFFFFF;strokeColor=#555555;fontColor=#000000;fontFamily=Arial;fontSize=11;" vertex="1" parent="tbl_delivery_orders">
+          <mxGeometry x="0" y="28" width="270" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_roles_users" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_roles" target="tbl_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_users_audit" value="mencatat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0;exitY=0.429;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_audit_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_users_alat" value="mengelola" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_alat_berat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="756" y="245" />
+              <mxPoint x="1514" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd_kategori_alat" value="mengelompokkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_kategori_alat" target="tbl_alat_berat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_users_stockreq" value="mengajukan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_stock_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_alat_stockreq" value="memuat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0;exitY=0.293;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_alat_berat" target="tbl_stock_requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_users_sawsession" value="menjalankan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_saw_sessions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_sawsession_sawresult" value="menghasilkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERoneToMany;exitX=1;exitY=0.468;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_saw_sessions" target="tbl_saw_results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_alat_sawresult" value="dievaluasi_pada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_alat_berat" target="tbl_saw_results">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1528" y="852" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd_users_checklist" value="menginspeksi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;exitX=0;exitY=0.669;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_unit_checklists">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="500" />
+              <mxPoint x="410" y="640" />
+              <mxPoint x="215" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd_users_quotation" value="mengajukan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;exitX=0;exitY=0.858;exitDx=0;exitDy=0;entryX=0;entryY=0.159;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_quotations">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="548" />
+              <mxPoint x="475" y="1295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd_sawresult_quotation" value="menggunakan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERzeroToOne;endArrow=ERzeroToMany;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_saw_results" target="tbl_quotations">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1135" y="1090" />
+              <mxPoint x="716" y="1090" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd_quotation_checklist" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0;exitY=0.352;exitDx=0;exitDy=0;entryX=1;entryY=0.772;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_quotations" target="tbl_unit_checklists">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_quotation_delivery" value="menerbitkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.198;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_quotations" target="tbl_delivery_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_alat_quotation" value="memuat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.2;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;startSize=10;endSize=10;startFill=0;endFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.654;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_alat_berat" target="tbl_quotations">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1636" y="1590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
