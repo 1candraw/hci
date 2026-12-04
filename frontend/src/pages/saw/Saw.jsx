@@ -184,9 +184,9 @@ const Saw = () => {
       <div style={styles.header}>
         <div>
           <span style={styles.headerPill}>SPK SIMPLE ADDITIVE WEIGHTING (SAW)</span>
-          <h1 style={styles.title}>Kalkulator Rekomendasi Cerdas Unit</h1>
+          <h1 style={styles.title}>Rekomendasi Unit</h1>
           <p style={styles.subtitle}>
-            Sesuaikan bobot prioritas proyek Anda untuk mendapatkan perangkingan objektif unit alat berat paling efisien.
+            Sesuaikan bobot prioritas proyek anda untuk mendapatkan hasil rekomendasi
           </p>
         </div>
         <div>
@@ -318,7 +318,7 @@ const Saw = () => {
 
             <button type="submit" disabled={loading} style={styles.submitBtn}>
               <Sparkles size={16} />
-              <span>{loading ? 'Menghitung Matriks SAW...' : 'Hitung Rekomendasi Cerdas'}</span>
+              <span>{loading ? 'Menghitung Matriks SAW...' : 'Tampilkan Hasil'}</span>
             </button>
           </form>
         </div>
@@ -486,7 +486,7 @@ const Saw = () => {
                       <td colSpan="5" style={{ textAlign: 'center', padding: '3rem 1rem', color: '#64748b' }}>
                         <SlidersHorizontal size={32} style={{ color: '#94a3b8', marginBottom: '0.5rem' }} />
                         <p style={{ margin: 0, fontSize: '0.9rem', fontWeight: '600' }}>
-                          Belum ada hasil ranking. Silakan tentukan kelas tonase dan klik "Hitung Rekomendasi".
+                          Belum ada hasil ranking. Silakan tentukan kelas tonase dan klik "Tampilkan Hasil".
                         </p>
                       </td>
                     </tr>
