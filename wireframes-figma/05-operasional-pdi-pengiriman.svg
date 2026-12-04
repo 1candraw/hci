@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <g id="Background">
+    <rect x="0" y="0" width="1440" height="900" fill="#F9FAFB" stroke="none"/>
+  </g>
+  <g id="Sidebar">
+    <rect x="0" y="0" width="240" height="900" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+    <rect x="18" y="15" width="34" height="34" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="6"/>
+    <text x="35" y="38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">H</text>
+    <text x="62" y="31" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="start">HEAVYCARE.ID</text>
+    <text x="62" y="45" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#4B5563" text-anchor="start">INTERNAL ENTERPRISE</text>
+    <line x1="0" y1="64" x2="240" y2="64" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="20" y="92" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#9CA3AF" text-anchor="start">MENU UTAMA</text>
+    <rect x="14" y="106" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="118" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="129" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Dashboard</text>
+    <rect x="14" y="150" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="162" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="173" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Katalog Unit</text>
+    <rect x="14" y="194" width="212" height="38" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="6"/>
+    <rect x="26" y="206" width="14" height="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" rx="2"/>
+    <text x="50" y="217" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">Daftar Pesanan</text>
+    <text x="212" y="217" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">&gt;</text>
+    <rect x="14" y="238" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="250" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="261" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Pengaturan Profil</text>
+    <line x1="0" y1="824" x2="240" y2="824" stroke="#E5E7EB" stroke-width="1"/>
+    <rect x="16" y="838" width="208" height="46" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <circle cx="32" cy="861" r="5" fill="#1F2937" stroke="none"/>
+    <text x="46" y="857" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">Sistem Terhubung</text>
+    <text x="46" y="872" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start">MySQL · Live Realtime</text>
+  </g>
+  <g id="Topbar">
+    <rect x="240" y="0" width="1200" height="64" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="268" y="23" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#9CA3AF" text-anchor="start">INTERNAL MANAGEMENT CONSOLE</text>
+    <text x="268" y="45" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827" text-anchor="start">Daftar Pesanan &amp; RFQ</text>
+    <rect x="1164" y="15" width="34" height="34" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="6"/>
+    <text x="1181" y="37" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Y</text>
+    <text x="1208" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Yusuf Operasional</text>
+    <rect x="1208" y="35" width="86" height="17" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="1251" y="47.3" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">Operasional</text>
+    <rect x="1338" y="17" width="74" height="30" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1375" y="35.85" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">Keluar</text>
+  </g>
+  <g id="Page_Header">
+    <text x="268" y="92" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#4B5563" text-anchor="start">&lt;- Kembali ke Daftar Pesanan Operasional</text>
+    <text x="268" y="122" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111827" text-anchor="start">Inspeksi PDI &amp; Surat Jalan — #HC-202610-EGVR</text>
+    <rect x="790" y="102" width="186" height="24" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="883" y="117.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">PROSES_OPERASIONAL</text>
+    <rect x="1062" y="98" width="174" height="34" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1149" y="119.025" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1F2937" text-anchor="middle">Buka Lembar PDI Penuh</text>
+    <rect x="1248" y="98" width="164" height="34" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1330" y="119.025" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1F2937" text-anchor="middle">Download PDI (PDF)</text>
+  </g>
+  <g id="PDI_Checklist_Panel">
+    <rect x="268" y="152" width="664" height="722" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="288" y="180" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Checklist Pre-Delivery Inspection (PDI) — New Machine</text>
+    <text x="288" y="198" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Wajib melakukan uji fisik di workshop dan mencentang seluruh 27 poin inspeksi secara manual.</text>
+
+    <rect x="288" y="210" width="624" height="58" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="302" y="230" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Progres Pengecekan Fisik:</text>
+    <rect x="462" y="216" width="134" height="20" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="529" y="229.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">24 / 27 Item (89%)</text>
+    <text x="898" y="230" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#4B5563" text-anchor="end">Harus dicek manual satu per satu</text>
+    <rect x="302" y="246" width="596" height="10" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="5"/>
+    <rect x="302" y="246" width="530" height="10" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="5"/>
+
+    <rect x="288" y="278" width="624" height="38" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="302" y="301" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">No. Laporan: PDI-HC-202610-EGVR  |  Model: Develon DX55  |  HM: 0.0 Jam  |  Petugas: Yusuf</text>
+
+    <rect x="288" y="326" width="624" height="136" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <rect x="288" y="326" width="624" height="28" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="302" y="344" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">1. Oil/Fluid levels and leakage check (14/14 Item Terverifikasi)</text>
+    <rect x="302" y="364" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,371 308,374 313,368" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="375" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Oil level and leakage check</text>
+    <rect x="608" y="364" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,371 614,374 619,368" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="375" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Engine cooling &amp; lubricating system</text>
+    <rect x="302" y="388" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,395 308,398 313,392" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="399" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Transmission &amp; Swing Motor</text>
+    <rect x="608" y="388" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,395 614,398 619,392" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="399" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Pump (Gear, Main) &amp; Batteries</text>
+    <rect x="302" y="412" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,419 308,422 313,416" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="423" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Cylinder - Boom, Arm, Bucket</text>
+    <rect x="608" y="412" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,419 614,422 619,416" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="423" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Travel Device, Idler &amp; Rollers</text>
+    <rect x="302" y="436" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,443 308,446 313,440" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="447" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Air &amp; Brake system, Steering Pump</text>
+    <rect x="608" y="436" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,443 614,446 619,440" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="447" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Tire pressure, screws, nuts &amp; bolts</text>
+
+    <rect x="288" y="472" width="624" height="86" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <rect x="288" y="472" width="624" height="28" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="302" y="490" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">2. Maintenance (4/4 Item Terverifikasi)</text>
+    <rect x="302" y="510" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,517 308,520 313,514" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="521" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Check fan drive belt tensions</text>
+    <rect x="608" y="510" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,517 614,520 619,514" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="521" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Check operating levers function</text>
+    <rect x="302" y="534" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,541 308,544 313,538" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="545" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Lubricate grease nipples &amp; joint pins</text>
+    <rect x="608" y="534" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,541 614,544 619,538" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="545" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Clean piston rods of hydraulic cylinder</text>
+
+    <rect x="288" y="568" width="624" height="86" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <rect x="288" y="568" width="624" height="28" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="302" y="586" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">3. FUNCTION TEST (4/6) &amp; 4. EXTERNAL (2/3)</text>
+    <rect x="302" y="606" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="305,613 308,616 313,610" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="324" y="617" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Engine: Starting behavior &amp; performance</text>
+    <rect x="608" y="606" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="611,613 614,616 619,610" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="630" y="617" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Electrical System: Wiring, alternator, AC</text>
+    <rect x="302" y="630" width="14" height="14" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="2"/>
+    <text x="324" y="641" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Monitor System: Gauge &amp; warning lamps</text>
+    <rect x="608" y="630" width="14" height="14" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="2"/>
+    <text x="630" y="641" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">Initial spare parts, tool kit &amp; manuals</text>
+
+    <text x="288" y="678" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4B5563" text-anchor="start">Catatan Defect / Temuan Teknis PDI</text>
+    <rect x="288" y="686" width="624" height="52" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="300" y="716" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="start">Kondisi fisik mesin &amp; hidrolik prima, menunggu verifikasi buku manual &amp; warning lamp.</text>
+
+    <rect x="288" y="754" width="624" height="38" fill="#F3F4F6" stroke="#374151" stroke-width="1" rx="4"/>
+    <rect x="288" y="754" width="4" height="38" fill="#1F2937" stroke="#1F2937" stroke-width="1"/>
+    <text x="302" y="777" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">[!] Validasi PDI: Masih terdapat 3 item belum dicentang. Lengkapi 27/27 item untuk lanjut.</text>
+
+    <rect x="288" y="806" width="624" height="44" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="600" y="832.55" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Submit Hasil PDI &amp; Set Status SIAP_KIRIM</text>
+  </g>
+  <g id="Delivery_Order_Form">
+    <rect x="952" y="152" width="460" height="432" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="972" y="180" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Penerbitan Surat Jalan (Delivery Order)</text>
+    <rect x="1314" y="165" width="80" height="22" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="1354" y="179.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">SIAP_KIRIM</text>
+    <line x1="952" y1="194" x2="1412" y2="194" stroke="#E5E7EB" stroke-width="1"/>
+
+    <rect x="972" y="204" width="420" height="42" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="984" y="222" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Nomor Surat Jalan Otomatis: SJ-202610-4653</text>
+    <text x="984" y="238" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start">Endpoint: POST /api/quotations/:id/delivery (Status -&gt; PENGIRIMAN)</text>
+
+    <text x="972" y="268" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4B5563" text-anchor="start">Nama Driver / Ekspedisi *</text>
+    <rect x="972" y="276" width="420" height="34" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="984" y="297" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="start">Pak Joko (Trans Logistik)</text>
+    <text x="972" y="332" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4B5563" text-anchor="start">Nomor Plat Armada *</text>
+    <rect x="972" y="340" width="420" height="34" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="984" y="361" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="start">B 9876 XYZ</text>
+    <text x="972" y="396" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4B5563" text-anchor="start">Alamat Tujuan Pengiriman (Lokasi Site) *</text>
+    <rect x="972" y="404" width="420" height="48" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="984" y="432" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="start">Kawasan Industri Cikarang Blok C-12, Kab. Bekasi</text>
+    <text x="972" y="474" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#4B5563" text-anchor="start">Catatan Logistik Pengiriman</text>
+    <rect x="972" y="482" width="420" height="34" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="984" y="503" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="start">Pengiriman menggunakan armada lowbed trailer</text>
+
+    <rect x="972" y="530" width="420" height="38" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="1182" y="553.375" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Terbitkan Surat Jalan &amp; Kirim Unit</text>
+  </g>
+  <g id="Delivery_Status_Docs">
+    <rect x="952" y="600" width="460" height="274" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="972" y="626" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Status Pengiriman &amp; Dokumen Serah Terima</text>
+    <line x1="952" y1="638" x2="1412" y2="638" stroke="#E5E7EB" stroke-width="1"/>
+
+    <rect x="972" y="650" width="94" height="64" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <line x1="972" y1="650" x2="1066" y2="714" stroke="#9CA3AF" stroke-width="1"/>
+    <line x1="1066" y1="650" x2="972" y2="714" stroke="#9CA3AF" stroke-width="1"/>
+    <rect x="982.75" y="673" width="72.5" height="18" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1" rx="2"/>
+    <text x="1019" y="686" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#4B5563" text-anchor="middle">Foto Unit</text>
+    <text x="1080" y="668" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start">Excavator Develon DX55 (5 Ton)</text>
+    <text x="1080" y="686" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Customer: PT Uhuy · No. SJ: SJ-202610-4653</text>
+    <rect x="1080" y="696" width="148" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="1154" y="709.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">PENGIRIMAN -&gt; SELESAI</text>
+
+    <rect x="972" y="728" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="975,735 978,738 983,732" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="994" y="739" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">1. Inspeksi PDI Lolos (27/27 Poin) — unit_checklists</text>
+    <rect x="972" y="750" width="14" height="14" fill="#1F2937" stroke="#374151" stroke-width="1" rx="2"/>
+    <polyline points="975,757 978,760 983,754" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="994" y="761" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">2. Surat Jalan Terbit — delivery_orders</text>
+    <rect x="972" y="772" width="14" height="14" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="2"/>
+    <text x="994" y="783" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#111827" text-anchor="start">3. Konfirmasi Unit Tiba Customer -&gt; Terbit BAST</text>
+
+    <rect x="972" y="806" width="204" height="38" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1074" y="829.025" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1F2937" text-anchor="middle">Download Surat Jalan (PDF)</text>
+    <rect x="1188" y="806" width="204" height="38" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1290" y="829.025" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1F2937" text-anchor="middle">Download BAST Resmi (PDF)</text>
+  </g>
+</svg>

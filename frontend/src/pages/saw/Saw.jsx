@@ -18,7 +18,7 @@ const PRESET_SKENARIO = {
   pertambangan: {
     id: 'pertambangan',
     label: 'Pertambangan',
-    sub: 'Fokus Tenaga Mesin (35%), Bucket (25%), & Kedalaman Gali (25%)',
+    sub: 'Fokus pada tenaga mesin dan kapasitas bucket',
     decimalWeights: { harga: 0.05, tenaga_mesin: 0.35, kapasitas_bucket: 0.25, kedalaman_gali: 0.25, berat_operasional: 0.10 },
     weights: {
       harga_weight: 1,
@@ -30,8 +30,8 @@ const PRESET_SKENARIO = {
   },
   konstruksi: {
     id: 'konstruksi',
-    label: 'Konstruksi',
-    sub: 'Fokus Stabilitas Berat (25%), Bucket (25%), Tenaga (20%), & Kedalaman (20%)',
+    label: 'Perkotaan',
+    sub: 'Fokus pada berat unit dan kapasitas bucket',
     decimalWeights: { harga: 0.10, tenaga_mesin: 0.20, kapasitas_bucket: 0.25, kedalaman_gali: 0.20, berat_operasional: 0.25 },
     weights: {
       harga_weight: 1,
@@ -44,7 +44,7 @@ const PRESET_SKENARIO = {
   perkebunan: {
     id: 'perkebunan',
     label: 'Perkebunan',
-    sub: 'Fokus Kedalaman Gali (25%), Harga (20%), Tenaga (20%), & Bucket (20%)',
+    sub: 'Fokus pada kedalaman galian dan harga unit',
     decimalWeights: { harga: 0.20, tenaga_mesin: 0.20, kapasitas_bucket: 0.20, kedalaman_gali: 0.25, berat_operasional: 0.15 },
     weights: {
       harga_weight: 2,
@@ -71,8 +71,8 @@ const Saw = () => {
   const [activePreset, setActivePreset] = useState(null);
 
   const [bobot, setBobot] = useState({
-    harga_weight: 2,
-    tenaga_mesin_weight: 2,
+    harga_weight: 3,
+    tenaga_mesin_weight: 3,
     kapasitas_bucket_weight: 2,
     kedalaman_gali_weight: 2,
     berat_operasional_weight: 2,

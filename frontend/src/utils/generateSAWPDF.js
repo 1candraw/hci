@@ -24,9 +24,9 @@ const getLabelKepentingan = (v) => {
 };
 
 const getScenarioLabel = (presetId) => {
-  if (presetId === 'pertambangan') return 'Pertambangan (Fokus Tenaga Mesin & Bucket)';
-  if (presetId === 'konstruksi') return 'Konstruksi (Fokus Stabilitas Berat & Bucket)';
-  if (presetId === 'perkebunan') return 'Perkebunan (Fokus Kedalaman Gali & Efisiensi)';
+  if (presetId === 'pertambangan') return 'Pertambangan (Fokus pada tenaga mesin dan kapasitas bucket)';
+  if (presetId === 'konstruksi') return 'Perkotaan (Fokus pada berat unit dan kapasitas bucket)';
+  if (presetId === 'perkebunan') return 'Perkebunan (Fokus pada kedalaman galian dan harga unit)';
   return 'Kustom / Konfigurasi Preferensi Proyek';
 };
 
@@ -202,8 +202,8 @@ export const generateSAWPDF = ({
   doc.setDrawColor(203, 213, 225);
   doc.roundedRect(marginX, 72, contentWidth, 21, 2, 2, 'FD');
 
-  const hw = Number(bobot?.harga_weight || 2);
-  const tmw = Number(bobot?.tenaga_mesin_weight || 2);
+  const hw = Number(bobot?.harga_weight || 3);
+  const tmw = Number(bobot?.tenaga_mesin_weight || 3);
   const kbw = Number(bobot?.kapasitas_bucket_weight || 2);
   const kgw = Number(bobot?.kedalaman_gali_weight || 2);
   const bow = Number(bobot?.berat_operasional_weight || 2);

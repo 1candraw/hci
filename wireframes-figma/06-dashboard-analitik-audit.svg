@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <g id="Background">
+    <rect x="0" y="0" width="1440" height="900" fill="#F9FAFB" stroke="none"/>
+  </g>
+  <g id="Sidebar">
+    <rect x="0" y="0" width="240" height="900" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+    <rect x="18" y="15" width="34" height="34" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="6"/>
+    <text x="35" y="38" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">H</text>
+    <text x="62" y="31" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="start">HEAVYCARE.ID</text>
+    <text x="62" y="45" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#4B5563" text-anchor="start">INTERNAL ENTERPRISE</text>
+    <line x1="0" y1="64" x2="240" y2="64" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="20" y="92" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#9CA3AF" text-anchor="start">MENU UTAMA</text>
+    <rect x="14" y="106" width="212" height="38" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="6"/>
+    <rect x="26" y="118" width="14" height="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" rx="2"/>
+    <text x="50" y="129" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">Dashboard</text>
+    <text x="212" y="129" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">&gt;</text>
+    <rect x="14" y="150" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="162" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="173" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Katalog Unit</text>
+    <rect x="14" y="194" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="206" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="217" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Daftar Pesanan</text>
+    <rect x="14" y="238" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="250" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="261" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Rekomendasi SAW</text>
+    <rect x="14" y="282" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="294" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="305" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Kelola Master Unit</text>
+    <rect x="14" y="326" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="338" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="349" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Audit Log Aktivitas</text>
+    <rect x="14" y="370" width="212" height="38" fill="#FFFFFF" stroke="none" rx="6"/>
+    <rect x="26" y="382" width="14" height="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="50" y="393" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#4B5563" text-anchor="start">Pengaturan Profil</text>
+    <line x1="0" y1="824" x2="240" y2="824" stroke="#E5E7EB" stroke-width="1"/>
+    <rect x="16" y="838" width="208" height="46" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <circle cx="32" cy="861" r="5" fill="#1F2937" stroke="none"/>
+    <text x="46" y="857" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#111827" text-anchor="start">Sistem Terhubung</text>
+    <text x="46" y="872" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start">MySQL · Live Realtime</text>
+  </g>
+  <g id="Topbar">
+    <rect x="240" y="0" width="1200" height="64" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="268" y="23" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#9CA3AF" text-anchor="start">INTERNAL MANAGEMENT CONSOLE</text>
+    <text x="268" y="45" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111827" text-anchor="start">Dashboard Utama</text>
+    <rect x="1164" y="15" width="34" height="34" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="6"/>
+    <text x="1181" y="37" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text>
+    <text x="1208" y="30" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Dimas</text>
+    <rect x="1208" y="35" width="86" height="17" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="1251" y="47.3" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">Manager</text>
+    <rect x="1338" y="17" width="74" height="30" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1375" y="35.85" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">Keluar</text>
+  </g>
+  <g id="Dashboard_Header">
+    <rect x="268" y="78" width="232" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="384" y="91.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">● REALTIME MONITORING AKTIF (15s)</text>
+    <text x="268" y="120" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#111827" text-anchor="start">Selamat Datang, Dimas!</text>
+    <text x="268" y="139" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#4B5563" text-anchor="start">Pantau aktivitas pesanan RFQ, komposisi armada, 3 unit rekomendasi SAW, dan audit log sistem.</text>
+    <rect x="1126" y="98" width="144" height="32" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="1198" y="118" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#4B5563" text-anchor="middle">Update: 14:30:12 WIB</text>
+    <rect x="1282" y="98" width="130" height="32" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="1347" y="118.025" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Segarkan Data</text>
+  </g>
+  <g id="KPI_Cards">
+    <rect x="268" y="154" width="274" height="88" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <rect x="268" y="154" width="4" height="88" fill="#1F2937" stroke="#1F2937" stroke-width="1"/>
+    <text x="286" y="174" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563" text-anchor="start">TOTAL TRANSAKSI / RFQ</text>
+    <text x="286" y="208" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="start">22</text>
+    <text x="326" y="206" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#4B5563" text-anchor="start">Dokumen</text>
+    <text x="286" y="229" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Estimasi Nilai: Rp 615 Jt</text>
+    <rect x="558" y="154" width="274" height="88" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <rect x="558" y="154" width="4" height="88" fill="#1F2937" stroke="#1F2937" stroke-width="1"/>
+    <text x="576" y="174" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563" text-anchor="start">PERLU TINDAKAN</text>
+    <text x="576" y="208" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="start">3</text>
+    <text x="616" y="206" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#4B5563" text-anchor="start">Pesanan</text>
+    <text x="576" y="229" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Menunggu approval / verifikasi DP</text>
+    <rect x="848" y="154" width="274" height="88" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <rect x="848" y="154" width="4" height="88" fill="#1F2937" stroke="#1F2937" stroke-width="1"/>
+    <text x="866" y="174" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563" text-anchor="start">UNIT ALAT BERAT READY</text>
+    <text x="866" y="208" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="start">4</text>
+    <text x="906" y="206" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#4B5563" text-anchor="start">Unit</text>
+    <text x="866" y="229" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Total 4 unit terdaftar di master</text>
+    <rect x="1138" y="154" width="274" height="88" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <rect x="1138" y="154" width="4" height="88" fill="#1F2937" stroke="#1F2937" stroke-width="1"/>
+    <text x="1156" y="174" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#4B5563" text-anchor="start">TRANSAKSI SELESAI (BAST)</text>
+    <text x="1156" y="208" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111827" text-anchor="start">1</text>
+    <text x="1196" y="206" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#4B5563" text-anchor="start">Unit Tiba</text>
+    <text x="1156" y="229" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Terverifikasi diterima di lokasi</text>
+  </g>
+  <g id="Chart_Status_Pipeline">
+    <rect x="268" y="258" width="444" height="260" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="286" y="284" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="start">Distribusi Status Pesanan &amp; Pipeline</text>
+    <text x="286" y="301" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Jumlah quotation aktif pada tiap tahapan (GET /api/dashboard)</text>
+    <rect x="634" y="271" width="64" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="666" y="284.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">Realtime</text>
+    <line x1="300" y1="338" x2="694" y2="338" stroke="#F3F4F6" stroke-width="1"/>
+    <line x1="300" y1="381" x2="694" y2="381" stroke="#F3F4F6" stroke-width="1"/>
+    <line x1="300" y1="424" x2="694" y2="424" stroke="#F3F4F6" stroke-width="1"/>
+    <line x1="300" y1="468" x2="694" y2="468" stroke="#9CA3AF" stroke-width="1"/>
+    <line x1="300" y1="326" x2="300" y2="468" stroke="#9CA3AF" stroke-width="1"/>
+    <rect x="312" y="416" width="34" height="52" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="329" y="410" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">4</text>
+    <text x="329" y="486" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#4B5563" text-anchor="middle">Pending</text>
+    <rect x="376" y="390" width="34" height="78" fill="#4B5563" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="393" y="384" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">6</text>
+    <text x="393" y="486" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#4B5563" text-anchor="middle">Approval</text>
+    <rect x="440" y="426" width="34" height="42" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="457" y="420" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">3</text>
+    <text x="457" y="486" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#4B5563" text-anchor="middle">DP Masuk</text>
+    <rect x="504" y="406" width="34" height="62" fill="#4B5563" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="521" y="400" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">5</text>
+    <text x="521" y="486" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#4B5563" text-anchor="middle">PDI</text>
+    <rect x="568" y="432" width="34" height="36" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="585" y="426" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">3</text>
+    <text x="585" y="486" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#4B5563" text-anchor="middle">Kirim</text>
+    <rect x="632" y="446" width="34" height="22" fill="#4B5563" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="649" y="440" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">1</text>
+    <text x="649" y="486" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#4B5563" text-anchor="middle">Selesai</text>
+  </g>
+  <g id="Chart_Brand_Donut">
+    <rect x="728" y="258" width="326" height="260" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="746" y="284" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="start">Komposisi Brand Excavator</text>
+    <text x="746" y="301" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Persentase unit berdasarkan merek</text>
+    <circle cx="824" cy="408" r="56" fill="none" stroke="#E5E7EB" stroke-width="24"/>
+    <circle cx="824" cy="408" r="56" fill="none" stroke="#1F2937" stroke-width="24" stroke-dasharray="88.0 263.9" stroke-dashoffset="0"/>
+    <circle cx="824" cy="408" r="56" fill="none" stroke="#4B5563" stroke-width="24" stroke-dasharray="88.0 263.9" stroke-dashoffset="-88.0"/>
+    <circle cx="824" cy="408" r="56" fill="none" stroke="#9CA3AF" stroke-width="24" stroke-dasharray="88.0 263.9" stroke-dashoffset="-176.0"/>
+    <circle cx="824" cy="408" r="56" fill="none" stroke="#D1D5DB" stroke-width="24" stroke-dasharray="88.0 263.9" stroke-dashoffset="-264.0"/>
+    <text x="824" y="406" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">4 Unit</text>
+    <text x="824" y="422" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="middle">4 Brand</text>
+
+    <rect x="918" y="354" width="12" height="12" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="2"/>
+    <text x="938" y="364" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Liugong (25%)</text>
+    <rect x="918" y="382" width="12" height="12" fill="#4B5563" stroke="#4B5563" stroke-width="1" rx="2"/>
+    <text x="938" y="392" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Develon (25%)</text>
+    <rect x="918" y="410" width="12" height="12" fill="#9CA3AF" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="938" y="420" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Lovol (25%)</text>
+    <rect x="918" y="438" width="12" height="12" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1" rx="2"/>
+    <text x="938" y="448" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Shantui (25%)</text>
+  </g>
+  <g id="Top_SAW_Recommendations">
+    <rect x="1070" y="258" width="342" height="260" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="1086" y="284" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="start">Top 3 Rekomendasi SAW</text>
+    <text x="1086" y="301" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Unit unggulan berdasarkan skor preferensi tertinggi</text>
+    <rect x="1086" y="320" width="310" height="52" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1" rx="4"/>
+    <rect x="1096" y="330" width="32" height="20" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="1112" y="343.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">#1</text>
+    <text x="1136" y="343" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Excavator Lovol FR55</text>
+    <text x="1386" y="343" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="end">0.9937</text>
+    <text x="1136" y="359" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start">Rp 525 Jt</text>
+    <rect x="1196" y="353" width="190" height="6" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="3"/>
+    <rect x="1196" y="353" width="182" height="6" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="3"/>
+    <rect x="1086" y="382" width="310" height="52" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" rx="4"/>
+    <rect x="1096" y="392" width="32" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="1112" y="405.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">#2</text>
+    <text x="1136" y="405" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Excavator Liugong 906F</text>
+    <text x="1386" y="405" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="end">0.8984</text>
+    <text x="1136" y="421" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start">Rp 500 Jt</text>
+    <rect x="1196" y="415" width="190" height="6" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="3"/>
+    <rect x="1196" y="415" width="164" height="6" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="3"/>
+    <rect x="1086" y="444" width="310" height="52" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" rx="4"/>
+    <rect x="1096" y="454" width="32" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="1112" y="467.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">#3</text>
+    <text x="1136" y="467" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Excavator Develon DX55</text>
+    <text x="1386" y="467" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="end">0.8529</text>
+    <text x="1136" y="483" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start">Rp 600 Jt</text>
+    <rect x="1196" y="477" width="190" height="6" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="3"/>
+    <rect x="1196" y="477" width="155" height="6" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="3"/>
+  </g>
+  <g id="Audit_Log_Table">
+    <rect x="268" y="534" width="1144" height="342" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1" rx="6"/>
+    <text x="288" y="562" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Log Aktivitas Sistem (Audit Trail)</text>
+    <rect x="590" y="547" width="188" height="22" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="684" y="561.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">● Live Realtime Stream (SSE)</text>
+
+    <rect x="792" y="546" width="80" height="26" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="832" y="562.85" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Semua Aksi</text>
+    <rect x="878" y="546" width="66" height="26" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="911" y="562.85" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">INSERT</text>
+    <rect x="950" y="546" width="70" height="26" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="985" y="562.85" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">UPDATE</text>
+    <rect x="1026" y="546" width="68" height="26" fill="#FFFFFF" stroke="#374151" stroke-width="1" rx="4"/>
+    <text x="1060" y="562.85" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">DELETE</text>
+
+    <rect x="1106" y="546" width="290" height="26" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="1118" y="563" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#9CA3AF" text-anchor="start">Cari pengguna, peran, atau modul...</text>
+
+    <rect x="284" y="588" width="1112" height="34" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="292" y="609" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">WAKTU</text>
+    <text x="392" y="609" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">PENGGUNA &amp; ROLE</text>
+    <text x="554" y="609" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">AKSI</text>
+    <text x="642" y="609" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">ENTITAS</text>
+    <text x="768" y="609" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827" text-anchor="start">DESKRIPSI AKTIVITAS</text>
+
+    <line x1="284" y1="630" x2="1396" y2="630" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="292" y="656" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#4B5563" text-anchor="start">01/10 15:21</text>
+    <text x="392" y="656" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Dimas (Manager)</text>
+    <rect x="554" y="641" width="70" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="589" y="654.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">UPDATE</text>
+    <text x="642" y="656" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">alat_berat</text>
+    <text x="768" y="656" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Pengurangan stok otomatis (1 unit) untuk pesanan #HC-202610-EGVR (PROSES_OPERASIONAL)</text>
+    <line x1="284" y1="672" x2="1396" y2="672" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="292" y="698" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#4B5563" text-anchor="start">01/10 14:40</text>
+    <text x="392" y="698" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Dimas (Manager)</text>
+    <rect x="554" y="683" width="70" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="589" y="696.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">UPDATE</text>
+    <text x="642" y="698" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">stock_requests</text>
+    <text x="768" y="698" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Manager menyetujui permohonan stok #6 (SET_STOK 4) untuk Shantui SE58 (1 -&gt; 4 unit)</text>
+    <line x1="284" y1="714" x2="1396" y2="714" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="292" y="740" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#4B5563" text-anchor="start">01/10 14:39</text>
+    <text x="392" y="740" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Budi (Sales)</text>
+    <rect x="554" y="725" width="70" height="20" fill="#1F2937" stroke="#1F2937" stroke-width="1" rx="4"/>
+    <text x="589" y="738.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">INSERT</text>
+    <text x="642" y="740" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">stock_requests</text>
+    <text x="768" y="740" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Sales mengajukan permohonan penyesuaian stok (SET_STOK 4 unit) untuk Shantui SE58</text>
+    <line x1="284" y1="756" x2="1396" y2="756" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="292" y="782" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#4B5563" text-anchor="start">01/10 14:36</text>
+    <text x="392" y="782" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Dimas (Manager)</text>
+    <rect x="554" y="767" width="70" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="589" y="780.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">UPDATE</text>
+    <text x="642" y="782" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">alat_berat</text>
+    <text x="768" y="782" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Manager memperbarui stok langsung unit Liugong 906F (ID #1) menjadi 8 unit</text>
+    <line x1="284" y1="798" x2="1396" y2="798" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="292" y="824" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#4B5563" text-anchor="start">03/07 18:21</text>
+    <text x="392" y="824" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="start">Yusuf (Operasional)</text>
+    <rect x="554" y="809" width="70" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1" rx="4"/>
+    <text x="589" y="822.8" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1F2937" text-anchor="middle">UPDATE</text>
+    <text x="642" y="824" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">quotations</text>
+    <text x="768" y="824" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start">Tim Operasional memperbarui status logistik pesanan #1 menjadi PROSES_PENGIRIMAN</text>
+
+    <rect x="284" y="840" width="1112" height="24" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1" rx="4"/>
+    <text x="296" y="856" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#4B5563" text-anchor="start">Menampilkan 5 dari 25 catatan audit log · Endpoint: GET /api/audit &amp; SSE GET /api/audit/stream (Akses khusus Manager &amp; Admin)</text>
+  </g>
+</svg>
