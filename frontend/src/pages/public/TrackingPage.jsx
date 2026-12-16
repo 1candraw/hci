@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { guestService } from '../../services/guest.service';
 import { generateQuotationPDF } from '../../utils/generateQuotationPDF';
@@ -865,12 +865,28 @@ const TrackingPage = () => {
   );
 };
 
+const MAX_PROOF_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_PROOF_MIME_TYPES = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'application/pdf'];
+const ALLOWED_PROOF_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.pdf'];
+const PROOF_FILE_ERROR_MSG = 'Format/ukuran file tidak sesuai dan data tidak tersimpan';
+
+const isValidProofFile = (file) => {
+  if (!file) return false;
+  const lowerName = (file.name || '').toLowerCase();
+  const hasValidExt = ALLOWED_PROOF_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+  const hasValidMime = file.type ? ALLOWED_PROOF_MIME_TYPES.includes(file.type) : hasValidExt;
+  return hasValidExt && hasValidMime && file.size <= MAX_PROOF_FILE_SIZE;
+};
+
 // ── Sub-komponen: Form Konfirmasi Pembayaran ──
 const PaymentConfirmForm = ({ nomor, totalAkhir, metodePembayaran, onSuccess, isResubmit = false }) => {
   const [form, setForm] = useState({ bank: '', no_rek: '', nama_pemilik: '', slip: null });
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
+  const [fileError, setFileError] = useState('');
+  const [toastNotif, setToastNotif] = useState('');
   const [previewUrl, setPreviewUrl] = useState('');
+  const toastTimerRef = useRef(null);
 
   const isCredit = (metodePembayaran === 'credit' || metodePembayaran === 'kredit' || metodePembayaran === 'leasing');
   const targetAmount = totalAkhir
@@ -878,20 +894,57 @@ const PaymentConfirmForm = ({ nomor, totalAkhir, metodePembayaran, onSuccess, is
     : null;
   const cicilan = isCredit && totalAkhir ? Math.round((totalAkhir * 0.8) / 60) : 0;
 
+  const showErrorToast = (text) => {
+    setToastNotif(text);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastNotif('');
+    }, 5000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
   const handleFileChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setForm({ ...form, slip: file });
-      if (file.type.startsWith('image/')) {
-        setPreviewUrl(URL.createObjectURL(file));
-      } else {
-        setPreviewUrl('');
-      }
+    if (!file) {
+      setForm((prev) => ({ ...prev, slip: null }));
+      setPreviewUrl('');
+      setFileError('');
+      return;
+    }
+
+    if (!isValidProofFile(file)) {
+      setForm((prev) => ({ ...prev, slip: null }));
+      setPreviewUrl('');
+      setFileError(PROOF_FILE_ERROR_MSG);
+      setMsg({ type: 'error', text: PROOF_FILE_ERROR_MSG });
+      showErrorToast(PROOF_FILE_ERROR_MSG);
+      return;
+    }
+
+    setFileError('');
+    setToastNotif('');
+    setMsg((prev) => (prev.text === PROOF_FILE_ERROR_MSG ? { type: '', text: '' } : prev));
+    setForm((prev) => ({ ...prev, slip: file }));
+    if (file.type.startsWith('image/')) {
+      setPreviewUrl(URL.createObjectURL(file));
+    } else {
+      setPreviewUrl('');
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (fileError || (form.slip && !isValidProofFile(form.slip))) {
+      setFileError(PROOF_FILE_ERROR_MSG);
+      setMsg({ type: 'error', text: PROOF_FILE_ERROR_MSG });
+      showErrorToast(PROOF_FILE_ERROR_MSG);
+      return;
+    }
     if (!form.bank || !form.no_rek || !form.nama_pemilik) {
       setMsg({ type: 'error', text: 'Harap lengkapi nama bank, no rekening, dan nama pemilik rekening.' });
       return;
@@ -916,7 +969,12 @@ const PaymentConfirmForm = ({ nomor, totalAkhir, metodePembayaran, onSuccess, is
       setMsg({ type: 'success', text: '✅ Bukti pembayaran berhasil dikirim! Tim Sales akan segera memverifikasi mutasi.' });
       setTimeout(onSuccess, 1800);
     } catch (err) {
-      setMsg({ type: 'error', text: typeof err === 'string' ? err : 'Gagal mengirim bukti pembayaran. Coba lagi.' });
+      const errText = typeof err === 'string' ? err : 'Gagal mengirim bukti pembayaran. Coba lagi.';
+      setMsg({ type: 'error', text: errText });
+      if (errText === PROOF_FILE_ERROR_MSG) {
+        setFileError(PROOF_FILE_ERROR_MSG);
+        showErrorToast(errText);
+      }
     } finally {
       setLoading(false);
     }
@@ -994,7 +1052,7 @@ const PaymentConfirmForm = ({ nomor, totalAkhir, metodePembayaran, onSuccess, is
       </div>
 
       {/* Alert Notifikasi */}
-      {msg.text && (
+      {msg.text && msg.text !== fileError && (
         <div
           style={{
             ...s2.alertBox,
@@ -1044,18 +1102,29 @@ const PaymentConfirmForm = ({ nomor, totalAkhir, metodePembayaran, onSuccess, is
 
         <div style={s2.field}>
           <label style={s2.label}>Upload Bukti Transfer</label>
-          <div style={s2.uploadArea}>
+          <div
+            style={{
+              ...s2.uploadArea,
+              borderColor: fileError ? '#f87171' : '#cbd5e1',
+              backgroundColor: fileError ? '#fef2f2' : '#ffffff',
+            }}
+          >
             <input
               type="file"
               accept="image/jpeg,image/png,image/jpg,image/webp,application/pdf"
               onChange={handleFileChange}
               style={s2.fileInput}
-              required
             />
             <p style={s2.uploadHint}>
               Format file: JPG, PNG, WEBP, atau PDF (Maks. 5 MB)
             </p>
           </div>
+          {fileError && (
+            <div style={s2.fileErrorBox} role="alert">
+              <AlertCircle size={16} style={{ flexShrink: 0 }} />
+              <span>{fileError}</span>
+            </div>
+          )}
         </div>
 
         {previewUrl && (
@@ -1069,6 +1138,22 @@ const PaymentConfirmForm = ({ nomor, totalAkhir, metodePembayaran, onSuccess, is
           {loading ? '⏳ Mengunggah Bukti...' : (isCredit ? 'Kirim' : 'Kirim')}
         </button>
       </form>
+
+      {/* Floating Toast Notifikasi Error File */}
+      {toastNotif && (
+        <div style={s2.toastErrorContainer} role="alert">
+          <AlertCircle size={18} style={{ color: '#f87171', flexShrink: 0 }} />
+          <span style={s2.toastErrorText}>{toastNotif}</span>
+          <button
+            type="button"
+            onClick={() => setToastNotif('')}
+            style={s2.toastCloseBtn}
+            aria-label="Tutup Notifikasi"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </div>
   );
 };
@@ -1895,6 +1980,52 @@ const s2 = {
     margin: '0.35rem 0 0 0',
     fontSize: '0.74rem',
     color: '#94a3b8',
+  },
+  fileErrorBox: {
+    marginTop: '0.5rem',
+    padding: '0.6rem 0.75rem',
+    borderRadius: '8px',
+    backgroundColor: '#fee2e2',
+    border: '1px solid #fca5a5',
+    color: '#991b1b',
+    fontSize: '0.82rem',
+    fontWeight: '700',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.45rem',
+    lineHeight: '1.35',
+  },
+  toastErrorContainer: {
+    position: 'fixed',
+    top: '24px',
+    right: '24px',
+    zIndex: 99999,
+    backgroundColor: '#0d141e',
+    color: '#ffffff',
+    padding: '0.85rem 1.25rem',
+    borderRadius: '12px',
+    border: '1.5px solid #ef4444',
+    boxShadow: '0 12px 35px rgba(0, 0, 0, 0.45)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+    maxWidth: '420px',
+  },
+  toastErrorText: {
+    fontSize: '0.84rem',
+    fontWeight: '600',
+    lineHeight: '1.4',
+    color: '#f8fafc',
+  },
+  toastCloseBtn: {
+    background: 'none',
+    border: 'none',
+    color: '#94a3b8',
+    cursor: 'pointer',
+    padding: '0.2rem',
+    fontSize: '0.85rem',
+    fontWeight: '700',
+    flexShrink: 0,
   },
   previewWrap: {
     textAlign: 'center',

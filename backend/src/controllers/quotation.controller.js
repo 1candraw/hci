@@ -409,10 +409,10 @@ const uploadDPProof = async (req, res) => {
     const { identifier } = req.params;
     const { bank_name, account_number, account_name, amount } = req.body;
 
-    let proof_url = null;
-    if (req.file) {
-      proof_url = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Harap lampirkan file bukti transfer (foto/PDF).' });
     }
+    const proof_url = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
 
     const quotation = await quotationRepo.getByNomor(identifier);
     if (!quotation) {

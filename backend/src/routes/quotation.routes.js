@@ -14,7 +14,7 @@ router.post('/guest', quotationController.createGuestQuotation);
 router.get('/track/:nomor', quotationController.trackQuotation);
 
 // ★ PUBLIK / USER: Upload bukti bayar DP (support ID atau nomor_pemesanan)
-router.post('/:identifier/upload-dp', upload.single('proof_file'), quotationController.uploadDPProof);
+router.post('/:identifier/upload-dp', upload.uploadDPProofFile, quotationController.uploadDPProof);
 
 // GET ambil semua pesanan untuk tabel transaksi (Endpoint: /api/quotations)
 router.get('/', authenticate, quotationController.getAllQuotations);
